@@ -123,6 +123,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .tall a:nth-child(3n+5):last-child,.wk .photos-gallery:not(.tall):not(.even) a:nth-child(3n+2):last-child,.wk .even a:nth-child(3n+1):last-child{grid-column:span 6;aspect-ratio:3}
 .wk .tall a:nth-child(3n+5):nth-last-child(2),.wk .tall a:nth-child(3n+5):nth-last-child(2)+a,.wk .photos-gallery:not(.tall):not(.even) a:nth-child(3n+2):nth-last-child(2),.wk .photos-gallery:not(.tall):not(.even) a:nth-child(3n+2):nth-last-child(2)+a,.wk .even a:nth-child(3n+1):nth-last-child(2),.wk .even a:nth-child(3n+1):nth-last-child(2)+a{grid-column:span 3;aspect-ratio:3/2}
 .wk .photos-gallery img:hover{transform:none;box-shadow:none}
+/* The pop-up shows the small copy first, then the original. Full width from the start, so the photo doesn't change size */
+.wk #microblog_lightbox_img{width:100%}
 
 /* Lists of posts */
 .wk .button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);font-size:var(--small);line-height:24px;color:var(--ink);text-decoration:none}
