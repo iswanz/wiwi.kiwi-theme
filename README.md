@@ -88,6 +88,7 @@ The colour is the photo's own average. Micro.blog's photo server makes a copy th
 All of this happens as the page is built. The posts themselves, and your RSS and JSON feeds, stay as they are.
 
 - Adds quotation marks to quotes that have none. Quotes with a list, a heading or a line starting with a dash (often the person's name) are left alone.
+- On a phone, quotes in a book, film or TV review use the full width, under the cover. The words before them stay beside it.
 - Puts book covers, posters and album covers beside the text.
 - Shows older photo collections as galleries.
 - Repairs photos saved with an address that only worked on the home page.

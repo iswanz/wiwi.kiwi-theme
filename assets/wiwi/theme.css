@@ -194,4 +194,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .rows .what{grid-column:2;white-space:normal}
 .wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}.wk .mark .ic{width:12px;height:15px}
 }
+/* Phones: in a review with quotes, words stay beside the cover, and quotes and anything after them use the full width */
+@media (max-width:480px){
+.wk :is(.book,.film):has(>div>blockquote){display:flow-root}
+.wk :is(.book,.film):has(>div>blockquote)>:first-child{float:left;width:var(--cover);margin:0 16px 12px 0}
+.wk :is(.book,.film)>div:has(>blockquote)>:not(blockquote,blockquote~*){margin-left:calc(var(--cover) + 16px)}
+.wk :is(.book,.film)>div>blockquote{clear:left}
+}
 @media print{.wk .head{height:auto;color:inherit;background:none}.wk .shot,.wk .see,.wk .menu,.wk .pager,.wk .to-top,.wk .strip::before,.wk .strip::after,.wk .head::before{display:none}.wk .name a{color:inherit}.wk .tagline{color:inherit}}
