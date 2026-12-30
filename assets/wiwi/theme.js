@@ -77,6 +77,24 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
+
+  // Now and then its lines dip in turn, like typewriter keys, until someone has opened it once
+  let known = false;
+  try { known = localStorage['wiwi-menu']; } catch {}
+  if (known) return;
+  const strike = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    menu.querySelectorAll('summary path').forEach((line, i) => line.animate?.(
+      { transform: ['none', 'translateY(3px)', 'translateY(-1px)', 'none'] },
+      { duration: 360, delay: i * 160, easing: 'ease-out' }));
+  };
+  const first = setTimeout(strike, 2000);
+  const again = setInterval(strike, 20000);
+  menu.addEventListener('toggle', () => {
+    clearTimeout(first);
+    clearInterval(again);
+    try { localStorage['wiwi-menu'] = 1; } catch {}
+  }, { once: true });
 })();
 
 // 3. Videos: most browsers can play these by themselves. Fetch a player only
