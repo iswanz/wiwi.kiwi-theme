@@ -1,8 +1,8 @@
 {{- /*
   Which type a post is: pictures, books, music, movies, gaming or links. A
   category with the same name as a type, or as its page, always wins. Otherwise
-  it goes by what is in the post. Titled posts with photos count as stories, so
-  they go in links.
+  it goes by what is in the post. Micro.blog adds the photos category by itself,
+  so it only makes a post pictures if nothing else fits.
 */ -}}
 {{- $raw := replaceRE "(?s)```.*?```|`[^`\\n]+`" "" (printf "%s %s" .Title .RawContent) -}}
 {{- $cats := slice -}}
@@ -16,7 +16,7 @@
 {{- else if findRE `themoviedb\.org|letterboxd\.com|🍿|🎬|📺` $raw 1 -}}{{- $kind = "movies" -}}
 {{- else if findRE `\{\{<\s*(?:apple-music|spotify|musiclinks)|music\.apple\.com|open\.spotify\.com|bandcamp\.com` $raw 1 -}}{{- $kind = "music" -}}
 {{- else if findRE `🎮|🕹|\bPS\d\b|https?://[^/\s"<>)]+\.game\b|store\.steampowered\.com|store\.playstation\.com|backloggd\.com|igdb\.com` $raw 1 -}}{{- $kind = "gaming" -}}
-{{- else if and (not .Title) (findRE `<img|!\[|<video|\{\{<\s*collection` $raw 1) -}}{{- $kind = "pictures" -}}
+{{- else if or (in $cats "photos") (and (not .Title) (findRE `<img|!\[|<video|\{\{<\s*collection` $raw 1)) -}}{{- $kind = "pictures" -}}
 {{- else -}}{{- $kind = "links" -}}
 {{- end -}}
 {{- return $kind -}}

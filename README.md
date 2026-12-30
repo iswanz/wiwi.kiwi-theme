@@ -70,8 +70,8 @@ It looks at each post and takes the first of these that fits:
 3. **Movies & TV:** a link to TMDB or Letterboxd, a 🍿, a 🎬 or a 📺.
 4. **Music:** an Apple Music, Spotify or Bandcamp link or player, or the `musiclinks` shortcode.
 5. **Gaming:** a 🎮 or a 🕹, a mention of PS5 (or another PlayStation number), a link to a site ending in `.game`, or a link to Steam, the PlayStation Store, Backloggd or IGDB.
-6. **Pictures:** a photo or video, and no title.
-7. **Links and stories:** everything else, including titled posts with photos.
+6. **Pictures:** the category `photos`, which Micro.blog can add to photo posts by itself, or a photo or video and no title.
+7. **Links and stories:** everything else. To show a story with photos here, put it in a category called `Links`.
 
 Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page, such as `/all/gaming/`. The one for Movies & TV is `/all/movies/`.
 
