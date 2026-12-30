@@ -57,7 +57,7 @@ If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Myth
 ## Changing things
 
 - **Tagline, Bluesky link and posts per page:** in this plug-in's settings. Posts per page is how many arrive at a time as you scroll. Type `none` for no Bluesky link.
-- **Menu button:** its lines are the heading font's own dash. They dip like typewriter keys two seconds after a page opens, then every 20 seconds, until the visitor has opened the menu once in that browser. They keep still for anyone who has asked their device for less motion.
+- **Menu button:** its lines are the heading font's own dash. They dip like typewriter keys two seconds after a page opens, then every 20 seconds, until the visitor opens the menu. Then they keep still for the rest of that visit, in every tab. A visit ends after an hour away, as it does for the heading photo. They keep still for anyone who has asked their device for less motion.
 - **Small print in the menu:** the Custom Footer box in Micro.blog, as before. An email link there gets its own line, with an envelope. The Bluesky line is added by the theme.
 - **Links in the menu:** your pages in Micro.blog. Pages you add, rename, reorder or remove there change here by themselves, and so do links to other sites. If Mythos is installed, any other social links set there appear too.
 - **Colours, sizes and spacing:** near the top of `assets/wiwi/theme.css`. Your Custom CSS still loads after it, so you can also try things there.

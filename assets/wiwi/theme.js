@@ -78,12 +78,13 @@
     if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 
-  // Now and then its lines dip in turn, like typewriter keys, until someone has opened it once
-  let known = false;
-  try { known = localStorage['wiwi-menu']; } catch {}
-  if (known) return;
+  // Now and then its lines dip in turn, like typewriter keys, until someone opens it.
+  // Then they keep still for the rest of the visit, which ends after an hour away.
+  const opened = () => { try { return Date.now() - localStorage['wiwi-menu'] < 60 * 60 * 1000; } catch {} };
+  const remember = () => { try { localStorage['wiwi-menu'] = Date.now(); } catch {} };
+  if (opened()) return remember();
   const strike = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (opened() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     menu.querySelectorAll('summary path').forEach((line, i) => line.animate?.(
       { transform: ['none', 'translateY(3px)', 'translateY(-1px)', 'none'] },
       { duration: 360, delay: i * 160, easing: 'ease-out' }));
@@ -93,7 +94,7 @@
   menu.addEventListener('toggle', () => {
     clearTimeout(first);
     clearInterval(again);
-    try { localStorage['wiwi-menu'] = 1; } catch {}
+    remember();
   }, { once: true });
 })();
 
