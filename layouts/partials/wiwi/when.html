@@ -2,7 +2,7 @@
 {{- $all := .page.Site.GetPage (printf "/all/%s" .kind) -}}
 <div class="when">
 {{- if $all -}}
-<a class="type" href="{{ $all.RelPermalink }}" title="Show all {{ lower $all.Title }}" aria-label="Show all {{ lower $all.Title }}"><i class="ic {{ .kind }}"></i></a>
+<a class="type" href="{{ $all.RelPermalink }}" title="{{ $all.Title }} - show all" aria-label="{{ $all.Title }} - show all"><i class="ic {{ .kind }}"></i></a>
 {{- else -}}
 <span class="type"><i class="ic {{ .kind }}"></i></span>
 {{- end -}}

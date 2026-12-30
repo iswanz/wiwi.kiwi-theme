@@ -1,9 +1,11 @@
-{{- /* Buttons for the five types, then the categories */ -}}
+{{- /* Buttons for the types, then the categories that aren't types */ -}}
+{{- $types := partialCached "wiwi/types.html" . -}}
+{{- $hide := slice "photos" -}}
 <p class="chips">
-{{- range slice "pictures" "books" "music" "movies" "links" }}{{ $k := . }}{{ with $.Site.GetPage (printf "/all/%s" .) }}<a class="button" href="{{ .RelPermalink }}"><i class="ic {{ $k }}"></i>{{ .Title }}</a> {{ end }}{{ end -}}
+{{- range $types }}{{ $hide = $hide | append .Params.shows (lower .Title) }}<a class="button" href="{{ .RelPermalink }}"><i class="ic {{ .Params.shows }}"></i>{{ .Title }}</a> {{ end -}}
 </p>
 {{- if not .Site.Params.hide_archive_categories }}
 <p class="chips">
-{{- range .Site.Taxonomies.categories.Alphabetical }}{{ if not (in (slice "pictures" "books" "music" "movies" "links" "photos") (lower .Name)) }}<a class="button" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a> {{ end }}{{ end -}}
+{{- range .Site.Taxonomies.categories.Alphabetical }}{{ if not (in $hide (lower .Page.Title)) }}<a class="button" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a> {{ end }}{{ end -}}
 </p>
 {{- end }}

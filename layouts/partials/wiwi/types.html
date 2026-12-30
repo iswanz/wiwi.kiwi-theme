@@ -1,0 +1,2 @@
+{{- /* The types of post, in order: the pages in content/all. Use partialCached. Each has a .Title, a .RelPermalink and .Params.shows */ -}}
+{{- return (where .Site.Pages "Type" "wiwi-all").ByWeight -}}

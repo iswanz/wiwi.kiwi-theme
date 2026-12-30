@@ -65,14 +65,15 @@ If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Myth
 
 It looks at each post and takes the first of these that fits:
 
-1. A category called `books`, `movies`, `music`, `pictures` or `links`. Use this to overrule the rest.
+1. **Its categories.** A category with the same name as a type overrules everything else: `Pictures`, `Books`, `Music`, `Movies & TV` (or `Movies`), `Gaming`, or `Links and stories` (or `Links`). Capitals don't matter.
 2. **Books:** a link to a Micro.blog book, a 📚, or the category `review-books`.
-3. **Movies:** a link to TMDB or Letterboxd, a 🍿 or a 🎬.
+3. **Movies & TV:** a link to TMDB or Letterboxd, a 🍿, a 🎬 or a 📺.
 4. **Music:** an Apple Music, Spotify or Bandcamp link or player, or the `musiclinks` shortcode.
-5. **Pictures:** a photo or video, and no title.
-6. **Links and stories:** everything else, including titled posts with photos.
+5. **Gaming:** a 🎮 or a 🕹, a mention of PS5 (or another PlayStation number), a link to a site ending in `.game`, or a link to Steam, the PlayStation Store, Backloggd or IGDB.
+6. **Pictures:** a photo or video, and no title.
+7. **Links and stories:** everything else, including titled posts with photos.
 
-Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page: `/all/pictures/`, `/all/books/`, `/all/music/`, `/all/movies/` and `/all/links/`.
+Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page, such as `/all/gaming/`. The one for Movies & TV is `/all/movies/`.
 
 ## The photo behind the title
 
@@ -102,7 +103,7 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 
 - **Nothing has changed:** the browser is showing a saved copy. Reload with Ctrl+Shift+R, or Cmd+Shift+R on a Mac.
 - **The photo or colour is slow to appear:** Micro.blog makes each small copy when someone first asks for it, which can take a second or two. After that they are quick.
-- **A post has the wrong icon:** give it one of the five categories above.
+- **A post has the wrong icon:** give it one of the categories above.
 
 ## Maintenance
 
@@ -112,7 +113,7 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 - `opengraph.html` is the card Micro.blog draws when someone shares a link to a post without a photo. Mythos has one too, so which one is used isn't certain while both are installed.
 - Tested on Hugo 0.91.2 and 0.117 with all 192 posts and about 60 made-up ones, with and without Mythos, in Chrome only. Micro.blog lets you choose either version.
 - When testing a change with Hugo on your own computer, leave out `--quiet`. On 0.117 it hides the error when a build fails.
-- A new type of post needs three things: a rule in `kind.html`, a page in `content/all/`, and an icon in `theme.css`. Also add its name to the lists in `chips.html`.
+- A new type of post needs three things: a rule in `kind.html`, a page in `content/all/`, and an icon in `theme.css`. To rename a type, change the title of its page.
 
 ## Licences
 

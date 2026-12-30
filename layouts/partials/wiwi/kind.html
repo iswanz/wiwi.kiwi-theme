@@ -1,19 +1,21 @@
 {{- /*
-  Which of the five types a post is: pictures, books, music, movies or links.
-  A category with one of those names always wins. Otherwise it goes by what is
-  in the post. Titled posts with photos count as stories, so they go in links.
+  Which type a post is: pictures, books, music, movies, gaming or links. A
+  category with the same name as a type, or as its page, always wins. Otherwise
+  it goes by what is in the post. Titled posts with photos count as stories, so
+  they go in links.
 */ -}}
 {{- $raw := replaceRE "(?s)```.*?```|`[^`\\n]+`" "" (printf "%s %s" .Title .RawContent) -}}
 {{- $cats := slice -}}
 {{- range .Params.categories -}}{{- $cats = $cats | append (lower .) -}}{{- end -}}
 {{- $kind := "" -}}
-{{- range slice "books" "movies" "music" "pictures" "links" -}}
-  {{- if and (not $kind) (in $cats .) -}}{{- $kind = . -}}{{- end -}}
+{{- range partialCached "wiwi/types.html" . -}}
+  {{- if and (not $kind) (or (in $cats .Params.shows) (in $cats (lower .Title))) -}}{{- $kind = .Params.shows -}}{{- end -}}
 {{- end -}}
 {{- if $kind -}}
 {{- else if or (in $cats "review-books") (findRE `micro\.blog/books/|📚` $raw 1) -}}{{- $kind = "books" -}}
-{{- else if findRE `themoviedb\.org|letterboxd\.com|🍿|🎬` $raw 1 -}}{{- $kind = "movies" -}}
+{{- else if findRE `themoviedb\.org|letterboxd\.com|🍿|🎬|📺` $raw 1 -}}{{- $kind = "movies" -}}
 {{- else if findRE `\{\{<\s*(?:apple-music|spotify|musiclinks)|music\.apple\.com|open\.spotify\.com|bandcamp\.com` $raw 1 -}}{{- $kind = "music" -}}
+{{- else if findRE `🎮|🕹|\bPS\d\b|https?://[^/\s"<>)]+\.game\b|store\.steampowered\.com|store\.playstation\.com|backloggd\.com|igdb\.com` $raw 1 -}}{{- $kind = "gaming" -}}
 {{- else if and (not .Title) (findRE `<img|!\[|<video|\{\{<\s*collection` $raw 1) -}}{{- $kind = "pictures" -}}
 {{- else -}}{{- $kind = "links" -}}
 {{- end -}}
