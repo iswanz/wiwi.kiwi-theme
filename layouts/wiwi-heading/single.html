@@ -1,0 +1,18 @@
+{{- /*
+  The photos to choose the heading from, as a list for theme.js:
+  [photo, post, 1 if landscape]. These are the ones uploaded with Sunlit, which
+  names files with 32 letters and numbers and gives them a size of 450x600 or
+  600x450. New uploads join by themselves.
+*/ -}}
+{{- $base := printf "%suploads/" .Site.BaseURL -}}
+{{- $list := slice -}}
+{{- range $post := where .Site.Pages.ByDate.Reverse "Type" "post" -}}
+  {{- range findRE `<img[^>]*>` .RawContent -}}
+    {{- if and (findRE `/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\.(?i:jpe?g|png|webp)"` . 1) (findRE `width="(?:450" height="600|600" height="450)"` . 1) -}}
+      {{- $src := replaceRE `^.*?src="(?:https://micro\.blog/photos/[0-9]+x/)?([^"]*)".*$` "$1" . -}}
+      {{- $src = replaceRE `^/?uploads/` "" (strings.TrimPrefix $base $src) -}}
+      {{- $list = $list | append (slice (slice $src (strings.TrimPrefix "/" $post.RelPermalink) (cond (in . `width="600"`) 1 0))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $list | jsonify -}}

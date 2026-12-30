@@ -1,0 +1,5 @@
+# Fonts and icons
+
+- **Iosevka Aile** (text), version 34.8.0, by Renzhi Li: SIL Open Font License 1.1, in `Iosevka-Aile-OFL.txt`. Changed here: cut down to the letters a blog needs, coding features removed, and a plain zero drawn in place of the slashed one.
+- **CigarEPM** (the title), by Steve Meisburger: MIT, in `CigarEPM-MIT.txt`. Cut down to lower-case letters, numbers, the full stop and the hyphen. For a title with anything else in it, make a new `static/wiwi/cigar.woff2` from https://github.com/spmeisburger/CigarEPM
+- **Icons** in `theme.css`: Font Awesome Free 7, by Fonticons, Inc. (https://fontawesome.com), CC BY 4.0. Unchanged shapes.

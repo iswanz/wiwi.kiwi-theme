@@ -1,0 +1,25 @@
+{
+  "version": "1.1",
+  "title": "wiwi.kiwi theme",
+  "description": "The design of wiwi.kiwi: a random photo behind the title, posts on panels, a page for each type of post, and older posts that load as you scroll.",
+  "fields": [
+    {
+      "field": "params.wiwi_tagline",
+      "label": "Tagline under the title",
+      "type": "string",
+      "placeholder": "ee on the internets"
+    },
+    {
+      "field": "params.wiwi_bluesky",
+      "label": "Bluesky link in the menu",
+      "type": "string",
+      "placeholder": "https://bsky.app/profile/iswanz.wiwi.kiwi"
+    },
+    {
+      "field": "params.wiwi_posts_per_page",
+      "label": "Posts to load at a time (default 10)",
+      "type": "integer",
+      "placeholder": "10"
+    }
+  ]
+}

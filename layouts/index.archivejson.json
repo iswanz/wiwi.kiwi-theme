@@ -1,0 +1,21 @@
+{{- /* The list that search uses. The same as the Search page plug-in's, plus "_kind" for the icon. */ -}}
+{
+	"version": "https://jsonfeed.org/version/1",
+	"title": {{ .Site.Title | jsonify }},
+	"icon": {{ .Site.Params.author.avatar | default "" | jsonify }},
+	"home_page_url": "{{ .Site.BaseURL }}",
+	"feed_url": "{{ .Site.BaseURL }}photos/index.json",
+	"items": [
+		{{- range $index, $post := where .Site.Pages "Type" "post" -}}
+		{{- if $index }},{{ end }}
+		{
+			"id": {{ .Permalink | jsonify }},
+			"title": {{ .Title | jsonify }},
+			"content_text": {{ .Plain | htmlUnescape | jsonify }},
+			"date_published": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+			"url": {{ .Permalink | jsonify }},
+			"_kind": {{ partialCached "wiwi/kind.html" . .Permalink | jsonify }}
+		}
+		{{- end }}
+	]
+}

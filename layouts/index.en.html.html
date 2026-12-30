@@ -1,0 +1,6 @@
+{{- $pager := .Paginate (where .Site.Pages.ByDate.Reverse "Type" "post") (int (.Site.Params.wiwi_posts_per_page | default .Site.Params.posts_per_page | default 10)) -}}
+{{- partial "wiwi/top.html" . -}}
+{{ if templates.Exists "partials/microhook-home-before-posts.html" }}{{ partial "microhook-home-before-posts.html" . }}{{ end }}
+{{ partial "wiwi/list.html" (dict "page" . "pager" $pager) }}
+{{ if templates.Exists "partials/microhook-home-after-posts.html" }}{{ partial "microhook-home-after-posts.html" . }}{{ end }}
+{{- partial "wiwi/bottom.html" . -}}

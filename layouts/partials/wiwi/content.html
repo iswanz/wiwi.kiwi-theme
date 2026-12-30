@@ -1,0 +1,82 @@
+{{- /*
+  A post's or page's content, tidied for this theme.
+  Call with (dict "page" . "html" .Content "kind" "books")
+  Everything here works on the finished HTML, so old and new posts both get it.
+*/ -}}
+{{- $html := .html -}}
+{{- $kind := .kind | default "" -}}
+
+{{- /* Photos saved without a leading address only worked on the home page */ -}}
+{{- $html = replace $html `src="uploads/` (printf `src="%suploads/` .page.Site.BaseURL) -}}
+
+{{- /* Photos already shrunk by hand: go back to the original, so they get the same sizes and pop-up as the rest.
+       One with its own style stays as it is, unless it is a poster or an album cover. */ -}}
+{{- range uniq (findRE `<img[^>]*src="https://(?:cdn\.)?micro\.blog/photos/[0-9]+x/https?://[^"]*"[^>]*>` $html) -}}
+  {{- if or (not (in . " style=")) (in (slice "movies" "music") $kind) -}}
+    {{- $html = replace $html . (replaceRE `src="https://(?:cdn\.)?micro\.blog/photos/[0-9]+x/(https?://)` `src="$1` .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Older photo collections: the same look and pop-up as galleries */ -}}
+{{- range findRE `(?s)<div class="microblog_collection">.*?</div>` $html -}}
+  {{- $new := replaceRE `<img src="([^"]*)" alt="([^"]*)" data-microblog-lightbox="([^"]*)"[^>]*>` `<a href="$3" class="photo-original" title="Open original photo"><img loading="lazy" src="$1" alt="$2"></a>` . -}}
+  {{- if not (in $new "data-microblog-lightbox") -}}
+    {{- $new = replace $new `class="microblog_collection"` `class="photos-gallery even"` -}}
+    {{- $html = replace $html . $new -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Smaller copies of photos, and galleries, from the Auto Resize Photos plug-in */ -}}
+{{- if templates.Exists "partials/photos-resize.html" -}}
+  {{- $html = partial "photos-resize.html" $html -}}
+  {{- $html = replaceRE `<span class="photos-gallery">(<a [^>]*><img[^>]*/photos/768x/)` `<span class="photos-gallery tall">$1` $html -}}
+{{- end -}}
+
+{{- /* A photo or gallery that comes straight after words needs a gap above it */ -}}
+{{- $html = replaceRE `([^>\s]|</a>|</em>|</strong>|<br\s*/?>)(\s*<(?:span|div) class="photos-gallery)` `$1$2 after` $html -}}
+{{- $html = replaceRE `([^>\s]|</em>|</strong>|<br\s*/?>)(\s*<a href="[^"]*" class="photo-original)` `$1$2 after` $html -}}
+
+{{- /* Quotes: add quotation marks only where there are none */ -}}
+{{- range uniq (findRE `(?s)<blockquote>.*?</blockquote>` $html) -}}
+  {{- if not (findRE `["“”]` (plainify . | htmlUnescape) 1) -}}
+    {{- $html = replace $html . (replaceRE `^<blockquote>` `<blockquote class="add">` .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Music players wait until they are nearly on screen */ -}}
+{{- range uniq (findRE `<iframe[^>]*>` $html) -}}
+  {{- if not (in . "loading=") -}}{{- $html = replace $html . (replace . `<iframe` `<iframe loading="lazy"`) -}}{{- end -}}
+{{- end -}}
+
+{{- /* Books: the cover beside the text, linked to the book */ -}}
+{{- $covers := findRE `<img[^>]*class="microblog_book"[^>]*>` $html -}}
+{{- if and (eq $kind "books") (eq (len $covers) 1) -}}
+  {{- $cover := index $covers 0 -}}
+  {{- $img := replaceRE `^.*src="([^"]*)".*$` `<img loading="lazy" src="$1" alt="" width="104">` $cover -}}
+  {{- $link := index (findRE `https://micro\.blog/books/[0-9A-Za-z]+` $html 1) 0 -}}
+  {{- $html = printf `<div class="beside book">%s<div>%s</div></div>` (cond (ne $link nil) (printf `<a href="%s" tabindex="-1" aria-hidden="true">%s</a>` $link $img) $img) (replace $html $cover "") -}}
+{{- end -}}
+
+{{- /* Movies and music with one picture: the poster or album cover beside the text */ -}}
+{{- if in (slice "movies" "music") $kind -}}
+  {{- $pics := findRE `<a [^>]*class="photo-original"[^>]*><img[^>]*></a>|<img[^>]*src="https?://[^"/]+/uploads/[^"]*"[^>]*>` $html -}}
+  {{- if and (eq (len $pics) 1) (eq (len (findRE `<img` $html)) 1) -}}
+    {{- $pic := index $pics 0 -}}
+    {{- $rest := replaceRE `<p>(?:\s|<br\s*/?>)*</p>` "" (replace $html $pic "") -}}
+    {{- $below := "" -}}
+    {{- if in $rest "<iframe" -}}
+      {{- /* players go underneath, at full width */ -}}
+      {{- $parts := split (replaceRE `(?s)(<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*<div|<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*</p>\s*<iframe|<div id="apple-music-embed"|<iframe)` "\x00$1" $rest) "\x00" -}}
+      {{- $rest = index $parts 0 -}}
+      {{- $below = delimit (after 1 $parts) "" -}}
+    {{- end -}}
+    {{- $size := cond (eq $kind "movies") 450 600 -}}
+    {{- if not (in $pic "photo-original") -}}
+      {{- /* a picture that was given its own size in the post: use this layout instead */ -}}
+      {{- $pic = replaceRE `^.*?src="([^"]*)".*$` (printf `<a href="$1" class="photo-original" title="Open original photo"><img loading="lazy" src="https://cdn.micro.blog/photos/%dx/$1" alt=""></a>` $size) $pic -}}
+    {{- end -}}
+    {{- $pic = replaceRE `/photos/[0-9]+x/` (printf `/photos/%dx/` $size) $pic -}}
+    {{- $html = printf `<div class="beside %s">%s<div>%s</div></div>%s` (cond (eq $kind "movies") "film" "album") $pic $rest $below -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

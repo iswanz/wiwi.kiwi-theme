@@ -1,0 +1,7 @@
+{{- /* A post in one line, for the archive and search */ -}}
+{{- $words := .Title | default (.Plain | htmlUnescape | replaceRE `\s+` " " | replaceRE `^ | $` "") -}}
+{{- if not $words -}}
+  {{- $n := len (findRE `<img|!\[` .RawContent) -}}
+  {{- $words = cond (gt $n 1) (printf "%d photos" $n) (cond (eq $n 1) "A photo" "A post") -}}
+{{- end -}}
+{{- return $words -}}

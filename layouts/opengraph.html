@@ -1,0 +1,5 @@
+{{- /* The card Micro.blog draws for a post without a photo, when someone shares a link to it */ -}}
+<div style="background-color: #33203a; color: white; padding: 20px 40px 20px 0; line-height: 1.6;" data-content-background="#33203a" data-avatar-background="#33203a"{{ with .Site.Params.custom_avatar }} data-avatar-url="{{ . }}"{{ end }}>
+  <h1 style="font-size: 22px; line-height: 1.2;">{{ or .Title .Site.Title }}</h1>
+  <p style="font-size: 18px;">{{ or .Summary .Content }}</p>
+</div>
