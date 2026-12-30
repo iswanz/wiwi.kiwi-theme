@@ -1,0 +1,23 @@
+{{- /*
+  On the Reading page's finished shelf, a cover goes to the blog's own post about
+  that book: the newest one with a 📚 that links to that book and no other. A cover
+  without one still goes to Micro.blog. Call with (dict "page" . "html" .Content)
+*/ -}}
+{{- $html := .html -}}
+{{- range findRE `(?s)^.*<h[1-6][^>]*id="finished` $html 1 -}}
+  {{- $before := . -}}
+  {{- $shelf := strings.TrimPrefix $before $html -}}
+  {{- range (where $.page.Site.RegularPages "Type" "post").ByDate.Reverse -}}
+    {{- $books := uniq (findRE `https://micro\.blog/books/[0-9A-Za-z]+` .RawContent) -}}
+    {{- if and (eq (len $books) 1) (in .RawContent "📚") -}}
+      {{- $old := printf `<a href="%s">` (index $books 0) -}}
+      {{- if in $shelf $old -}}
+        {{- $new := printf `<a href="%s">` .RelPermalink -}}
+        {{- $shelf = replaceRE (printf `title="([^"]*)">(\s*)%s` $old) (printf `title="$1">$2<a href="%s" aria-label="$1: my post">` .RelPermalink) $shelf -}}
+        {{- $shelf = replace $shelf $old $new -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $html = print $before $shelf -}}
+{{- end -}}
+{{- return $html -}}

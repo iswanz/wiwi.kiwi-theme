@@ -160,8 +160,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .wk .wall a{display:block;aspect-ratio:3/4;background:var(--quote)}.wk .wall img{width:100%;height:100%;object-fit:cover}
 .wk .find{display:block;margin:0 0 16px}
-.wk .find input{width:100%;height:56px;margin:0;padding:0 16px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}
-.wk .found{min-height:24px;margin:0 0 16px;font-size:var(--small);line-height:24px;color:var(--soft)}
+.wk .find input{width:100%;height:56px;margin:0;padding:0 16px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}.wk .find input:focus-visible{outline-offset:-2px}
+.wk .found{min-height:24px;margin:0 0 8px;font-size:var(--small);line-height:24px;color:var(--soft)}
 .wk .found~.rows .what{white-space:normal}.wk .found~.rows a{align-items:start}.wk .found~.rows .ic{margin-top:3px}
 
 /* Bookshelves on the Reading page */

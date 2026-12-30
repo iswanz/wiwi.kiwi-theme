@@ -2,6 +2,7 @@
 <article class="post sheet">
 <h1><i class="ic look"></i>{{ .Title }}</h1>
 <form class="find" action="/search/" role="search"><input type="search" name="q" aria-label="Search for" placeholder="Search" autocomplete="off"></form>
+{{ partial "wiwi/chips.html" . }}
 <p class="found" role="status"></p>
 <ul class="rows"></ul>
 </article>
@@ -19,7 +20,7 @@
       const row = document.createElement('li'), link = document.createElement('a'), icon = document.createElement('i'), when = document.createElement('span'), what = document.createElement('span');
       const text = post.content_text.replace(/\s+/g, ' ').trim();
       // start just before the first match, so you can see why the post is here
-      const at = Math.max(0, plain(text).indexOf(words[0]) - 40);
+      const hit = plain(text).indexOf(words[0]), at = hit > 40 ? text.lastIndexOf(' ', hit - 30) + 1 : 0;
       link.href = post.url;
       icon.className = 'ic ' + (post._kind || 'links');
       when.className = 'on';
