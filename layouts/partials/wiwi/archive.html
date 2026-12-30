@@ -1,0 +1,13 @@
+{{- /* Every post on one line, by month. Call with (dict "page" . "title" "Archive") */ -}}
+<article class="post sheet">
+<h1><i class="ic page"></i>{{ .title }}</h1>
+{{ partial "wiwi/chips.html" .page }}
+{{- range (where .page.Site.Pages "Type" "post").GroupByDate "January 2006" }}
+<h2>{{ .Key }}</h2>
+<ul class="rows">
+{{- range .Pages.ByDate.Reverse }}
+<li><a href="{{ .RelPermalink }}"><i class="ic {{ index (partialCached "wiwi/kinds.html" .) .Permalink }}"></i><span class="on">{{ .Date.Format "2 January" }}</span><span class="what">{{ partial "wiwi/words.html" . | truncate 100 }}</span></a></li>
+{{- end }}
+</ul>
+{{- end }}
+</article>

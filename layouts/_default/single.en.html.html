@@ -1,6 +1,9 @@
-{{- /* Pages such as About and Reading */ -}}
+{{- /* Pages such as About and Reading. Micro.blog keeps an empty page at /archive/ and /photos/, which sometimes wins over the real one */ -}}
 {{- partial "wiwi/top.html" . -}}
-{{ if and (eq .RelPermalink "/search/") (in .RawContent "archive/index.json") }}{{ partial "wiwi/search.html" . }}{{ else -}}
+{{ if and (eq .RelPermalink "/search/") (in .RawContent "archive/index.json") }}{{ partial "wiwi/search.html" . }}
+{{- else if eq .RelPermalink "/archive/" }}{{ partial "wiwi/archive.html" (dict "page" . "title" .Title) }}
+{{- else if eq .RelPermalink "/photos/" }}{{ partial "wiwi/photos.html" (dict "page" . "title" .Title) }}
+{{- else -}}
 <article class="post sheet">
 {{ with .Title }}<h1><i class="ic page"></i>{{ . }}</h1>{{ end }}
 {{ if templates.Exists "partials/microhook-before-page-content.html" }}{{ partial "microhook-before-page-content.html" . }}{{ end -}}

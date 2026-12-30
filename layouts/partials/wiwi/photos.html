@@ -1,0 +1,14 @@
+{{- /* Every photo in every post, by month. Each one goes to its post. Call with (dict "page" . "title" "Photos") */ -}}
+<article class="post sheet">
+<h1><i class="ic pictures"></i>{{ .title }}</h1>
+{{- range (where (where .page.Site.Pages "Type" "post") ".Params.photos" "!=" nil).GroupByDate "January 2006" }}
+<h2>{{ .Key }}</h2>
+<div class="wall">
+{{- range $post := .Pages.ByDate.Reverse }}{{ range .Params.photos }}
+{{- $src := . }}
+{{- if findRE `^https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/.*\.(?i:jpe?g|png|webp)$` . 1 }}{{ $src = printf "https://cdn.micro.blog/photos/450x/%s" . }}{{ end }}
+<a href="{{ $post.RelPermalink }}"><img loading="lazy" src="{{ $src }}" alt="{{ partial "wiwi/words.html" $post | truncate 80 }}"></a>
+{{- end }}{{ end }}
+</div>
+{{- end }}
+</article>

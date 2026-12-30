@@ -1,17 +1,5 @@
-{{- /* The Photos page: every photo in every post, by month. Each one goes to its post. */ -}}
+{{- /* The Photos page. Micro.blog also has an empty page at this address, so _default/single.en.html.html shows the same thing */ -}}
 {{- $name := "Photos" }}{{ range where .Site.Menus.main "URL" "/photos/" }}{{ $name = .Name }}{{ end -}}
 {{- partial "wiwi/top.html" (dict "page" . "name" $name "link" "/photos/") -}}
-<article class="post sheet">
-<h1><i class="ic pictures"></i>{{ $name }}</h1>
-{{- range (where (where .Site.Pages "Type" "post") ".Params.photos" "!=" nil).GroupByDate "January 2006" }}
-<h2>{{ .Key }}</h2>
-<div class="wall">
-{{- range $post := .Pages.ByDate.Reverse }}{{ range .Params.photos }}
-{{- $src := . }}
-{{- if findRE `^https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/.*\.(?i:jpe?g|png|webp)$` . 1 }}{{ $src = printf "https://cdn.micro.blog/photos/450x/%s" . }}{{ end }}
-<a href="{{ $post.RelPermalink }}"><img loading="lazy" src="{{ $src }}" alt="{{ partial "wiwi/words.html" $post | truncate 80 }}"></a>
-{{- end }}{{ end }}
-</div>
-{{- end }}
-</article>
+{{ partial "wiwi/photos.html" (dict "page" . "title" $name) }}
 {{- partial "wiwi/bottom.html" . -}}
