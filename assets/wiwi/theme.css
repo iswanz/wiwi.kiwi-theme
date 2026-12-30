@@ -195,13 +195,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}.wk .mark .ic{width:12px;height:15px}
 }
 /* Phones: words start beside a book cover or film poster, then fill the space under it. Quotes start below it.
-   A quote's gap is a clear border, because a margin is lost when the quote is moved down past the cover. */
+   A quote's gap is a clear border, because a margin is lost when the quote is moved down past the cover.
+   At 78px by 117px, the cover usually ends 16px above the next line, to match the gap on its right. */
 @media (max-width:480px){
 .wk :is(.book,.film){display:flow-root}
-.wk :is(.book,.film)>:first-child{float:left;width:var(--cover);margin:0 16px 0 0}
-.wk :is(.book,.film)>div>p{text-wrap:pretty}
+.wk :is(.book,.film)>:first-child{float:left;width:78px;margin:0 16px 0 0}
+.wk :is(.book,.film):has(>div>:nth-child(2))>:first-child{margin-bottom:8px}
+.wk .book>a img,.wk .book>img{aspect-ratio:2/3;object-fit:cover}
 .wk :is(.book,.film)>div>:is(ul,ol,pre){display:flow-root}
-.wk :is(.book,.film)>div>blockquote{clear:left;margin-top:-12px;border-top:12px solid transparent;background-clip:padding-box}
-.wk :is(.book,.film)>div>blockquote+blockquote{margin-top:-20px}
+.wk :is(.book,.film)>div>blockquote{clear:left;margin-top:-8px;border-top:8px solid transparent;background-clip:padding-box}
+.wk :is(.book,.film)>div>blockquote+blockquote{margin-top:-16px}
 }
 @media print{.wk .head{height:auto;color:inherit;background:none}.wk .shot,.wk .see,.wk .menu,.wk .pager,.wk .to-top,.wk .strip::before,.wk .strip::after,.wk .head::before{display:none}.wk .name a{color:inherit}.wk .tagline{color:inherit}}
