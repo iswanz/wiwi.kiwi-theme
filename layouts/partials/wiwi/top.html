@@ -59,10 +59,15 @@
 {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>
 {{ end -}}
 <div class="small">
+{{- $bluesky := .Site.Params.wiwi_bluesky | default .Site.Params.social_bluesky | default "https://bsky.app/profile/iswanz.wiwi.kiwi" }}
+{{- if ne $bluesky "none" }}
+<a class="bluesky u-url" rel="me noopener" href="{{ $bluesky }}"><img src="/wiwi/bluesky.svg" alt="" width="20" height="18" loading="lazy">I’m on Bluesky!</a>
+{{- end }}
+{{ range slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
+{{ $label := index . 1 }}{{ with index $page.Site.Params (printf "social_%s" (index . 0)) }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}
+{{- end }}
 {{- /* The words come from the Custom Footer box in Micro.blog. Its scripts go at the end of the page, in bottom.html. */ -}}
 {{ if templates.Exists "partials/custom_footer.html" }}{{ partial "custom_footer.html" . | replaceRE `(?s)<script.*?</script>|<noscript.*?</noscript>|<style.*?</style>` "" | safeHTML }}{{ end }}
-{{- $links := slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "bluesky" "Bluesky") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
-{{- range $links }}{{ $label := index . 1 }}{{ $url := index $page.Site.Params (printf "social_%s" (index . 0)) }}{{ if eq (index . 0) "bluesky" }}{{ $url = $page.Site.Params.wiwi_bluesky | default $url | default "https://bsky.app/profile/iswanz.wiwi.kiwi" }}{{ end }}{{ if eq $url "none" }}{{ $url = "" }}{{ end }}{{ with $url }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}{{ end -}}
 </div>
 </nav></details>
 </div>

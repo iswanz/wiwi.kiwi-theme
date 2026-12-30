@@ -36,9 +36,10 @@ Remove one at a time, and check that the blog still rebuilds.
 
 ### Check it is working
 
-- Reload a few times. The photo behind the title should change, and the strip and icons should take its colour.
+- Reload a few times. The photo behind the title should change, and the strip and icons should take its colour. Then open another page. The photo should stay the same.
 - Click the icon beside a post's date. It should show every post of that type.
 - Scroll down the home page. Older posts should keep arriving. Open one, press Back, and you should land where you were.
+- Scroll down a few screens, then up a little. A button to go back to the top should appear.
 - Tap a photo in a gallery. The pop-up should open.
 
 ## Update
@@ -56,7 +57,7 @@ Remove the plug-in in Micro.blog. If Mythos is still installed, its design comes
 ## Changing things
 
 - **Tagline, Bluesky link and posts per page:** in this plug-in's settings. Posts per page is how many arrive at a time as you scroll. Type `none` for no Bluesky link.
-- **Small print in the menu:** the Custom Footer box in Micro.blog, as before.
+- **Small print in the menu:** the Custom Footer box in Micro.blog, as before. An email link there gets its own line, with an envelope. The Bluesky line is added by the theme.
 - **Links in the menu:** your pages in Micro.blog. Pages you add, rename, reorder or remove there change here by themselves, and so do links to other sites. If Mythos is installed, any other social links set there appear too.
 - **Colours, sizes and spacing:** near the top of `assets/wiwi/theme.css`. Your Custom CSS still loads after it, so you can also try things there.
 
@@ -75,7 +76,7 @@ Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Ea
 
 ## The photo behind the title
 
-It is picked at random on every load, from every photo uploaded with Sunlit. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450), so cropped photos and screenshots are left out.
+It is picked at random from every photo uploaded with Sunlit. It stays the same while someone looks around, in every tab, and changes when they reload the page or come back more than an hour after the last page they opened. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450), so cropped photos and screenshots are left out.
 
 The colour is the photo's own average. Micro.blog's photo server makes a copy that is one pixel in size, and the page stretches that behind the strip and the icons. Browns are turned towards dusk purple.
 

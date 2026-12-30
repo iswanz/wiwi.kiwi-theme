@@ -1,29 +1,34 @@
-// wiwi.kiwi theme: the heading photo, the menu, older posts, and videos
+// wiwi.kiwi theme: the heading photo, the menu, videos, older posts, and back to top
 
-// 1. Heading: a random photo, and a strip and icons in its colour
+// 1. Heading: a random photo, and a strip and icons in its colour. It stays the
+// same while someone looks around. Reloading, or an hour away, brings a new one.
 (() => {
   const head = document.querySelector('.head');
   if (!head) return;
   const root = document.documentElement;
-  const remembered = 'wiwi-photos';
+  const hour = 60 * 60 * 1000;
 
-  const show = (list, tries = 3) => {
-    if (!list.length) return;
-    const [file, post, wide] = list[Math.floor(Math.random() * list.length)];
+  // Notes kept in the browser. Some browsers don't allow it, which is fine.
+  const read = (key) => { try { return JSON.parse(localStorage[key]); } catch {} };
+  const write = (key, value) => { try { localStorage[key] = JSON.stringify(value); } catch {} };
+
+  const show = (pick, otherwise) => {
+    const [file, post, wide, place] = pick;
     const original = /^https?:/.test(file) ? file : head.dataset.uploads + file;
     const copy = (width) => `https://cdn.micro.blog/photos/${width}x/${original}`;
 
     const photo = new Image();
     photo.className = 'shot';
     photo.alt = '';
-    photo.style.objectPosition = `50% ${38 + Math.random() * 20}%`; // around the middle
+    photo.style.objectPosition = `50% ${place}%`;
     photo.onload = () => {
       photo.classList.add('in');
       const see = head.querySelector('.see');
       see.href = '/' + post;
       see.hidden = false;
+      write('wiwi-photo', { pick, seen: Date.now() });
     };
-    photo.onerror = () => { photo.remove(); if (tries > 1) show(list, tries - 1); };
+    photo.onerror = () => { photo.remove(); otherwise(); };
     photo.src = copy(innerWidth <= 760 ? 600 : wide ? 1024 : 768);
     head.prepend(photo);
 
@@ -36,18 +41,30 @@
     pixel.src = copy(1);
   };
 
-  // The list is kept in the browser, so the photo can start loading straight
-  // away. It is checked for new photos once per visit.
-  let list;
-  try { list = JSON.parse(localStorage[remembered]); } catch {}
-  if (list) show(list);
+  const random = (list, tries = 3) => {
+    if (!list?.length || !tries) return;
+    const place = 38 + Math.random() * 20; // around the middle
+    show([...list[Math.floor(Math.random() * list.length)], place], () => random(list, tries - 1));
+  };
+
+  const list = read('wiwi-photos');
+  const last = read('wiwi-photo');
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (last?.pick && Date.now() - last.seen < hour && !reloaded) {
+    head.classList.add('same'); // no fading in again
+    show(last.pick, () => random(list));
+  } else random(list);
+
+  // The list is kept too, so a photo can start loading straight away. It is
+  // checked for new photos once per visit.
   let checked = false;
-  try { checked = sessionStorage[remembered]; } catch {}
+  try { checked = sessionStorage['wiwi-photos']; } catch {}
   if (list && checked) return;
   fetch(head.dataset.photos).then((reply) => reply.ok ? reply.json() : []).then((fresh) => {
     if (!fresh.length) return;
-    try { localStorage[remembered] = JSON.stringify(fresh); sessionStorage[remembered] = 1; } catch {}
-    if (!list) show(fresh);
+    write('wiwi-photos', fresh);
+    try { sessionStorage['wiwi-photos'] = 1; } catch {}
+    if (!head.querySelector('.shot')) random(fresh);
   }).catch(() => {});
 })();
 
@@ -156,4 +173,19 @@ playVideos(document);
     }
     if (older()) watch.observe(pager);
   })();
+})();
+
+// 5. Back to top: shows when someone two screens down starts to scroll back up
+(() => {
+  const top = document.querySelector('.to-top');
+  if (!top) return;
+  let was = scrollY;
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - was) < 8) return;
+    top.hidden = scrollY > was || scrollY < innerHeight * 2;
+    was = scrollY;
+  }, { passive: true });
+  top.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
 })();
