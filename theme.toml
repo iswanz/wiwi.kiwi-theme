@@ -1,0 +1,12 @@
+name = "wiwi.kiwi theme"
+license = "MIT"
+licenselink = "https://github.com/iswanz/wiwi.kiwi-theme/blob/main/LICENSE"
+description = "The design of wiwi.kiwi: a random photo behind the title, posts on panels, a page for each type of post, and older posts that load as you scroll."
+homepage = "https://github.com/iswanz/wiwi.kiwi-theme"
+tags = ["blog", "microblog"]
+features = ["responsive"]
+min_version = "0.91.0"
+
+[author]
+  name = "iswanz"
+  homepage = "https://wiwi.kiwi"

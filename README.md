@@ -52,7 +52,7 @@ Micro.blog doesn't pick up changes from GitHub by itself. Push the new files, th
 
 ## Undo
 
-Remove the plug-in in Micro.blog. If Mythos is still installed, its design comes straight back. If not, install it again first, or the blog falls back to Micro.blog's plain one. Your posts, pages, photos, Custom CSS and Custom Footer are never changed.
+If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Mythos design comes straight back. If this is your only theme, Micro.blog hides its Uninstall button, so install the theme you want instead first. Your posts, pages, photos, Custom CSS and Custom Footer are never changed.
 
 ## Changing things
 
@@ -106,6 +106,7 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 
 ## Maintenance
 
+- `theme.toml` tells Micro.blog that this is a full theme. Without it, Micro.blog thinks any other theme is the only one, and hides that theme's Uninstall button.
 - The file names ending in `.en.html.html` are deliberate. They make these templates win over Mythos and Auto Resize Photos, whichever order Micro.blog loads them in. They only work on a blog set to English.
 - The gallery styles in `theme.css` replace the ones in Auto Resize Photos. The pop-up is still that plug-in's.
 - `opengraph.html` is the card Micro.blog draws when someone shares a link to a post without a photo. Mythos has one too, so which one is used isn't certain while both are installed.
