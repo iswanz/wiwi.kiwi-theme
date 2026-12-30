@@ -140,13 +140,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Lists of posts */
 .wk .button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);font-size:var(--small);line-height:24px;color:var(--ink);text-decoration:none}
-.wk .button:hover{border-color:var(--soft)}
+.wk .button:hover{border-color:var(--soft)}.wk .button span{color:var(--soft)}
 .wk .cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:24px 0 16px;padding:0 var(--pad)}
 .wk .cat h1{margin:0}.wk .cat h1,.wk .sheet h1{display:flex;align-items:baseline;gap:16px}.wk h1 .ic{align-self:center}
 .wk .cat>a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
 .wk h1 .ic{width:25px;height:25px}.wk h1 .ic.gaming{width:33px;height:24px}
-/* One bar of buttons, sharing their edges. It fills the width, and wraps on phones */
-.wk .chips{display:flex;flex-wrap:wrap;margin:0;padding:0 1px 1px 0}.wk .chips .button{flex:1 0 auto;justify-content:center;gap:6px;margin:0 -1px -1px 0;padding:0 8px;font-size:14px}.wk .chips .button:hover{background:var(--quote);border-color:var(--rule)}
+/* Six buttons across, evenly spread from edge to edge */
+.wk .chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 8px}.wk .chips .button{padding:0 12px}.wk .others{justify-content:flex-start}
+@media (max-width:860px){.wk .chips .button{gap:6px;padding:0 8px;font-size:14px}}
+@media (max-width:680px){.wk .chips:not(.others){display:grid;grid-template-columns:repeat(3,auto);justify-content:stretch;gap:6px}}
+@media (max-width:379px){.wk .chips:not(.others){grid-template-columns:repeat(2,1fr)}}
 .wk .newer,.wk .pager{margin:24px 0 0;text-align:center;font-size:var(--small);line-height:24px}
 .wk .pager:empty{display:none}
 .wk .sheet h2{margin:32px 0 16px}

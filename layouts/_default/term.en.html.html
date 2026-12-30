@@ -1,7 +1,7 @@
 {{- /* A category, such as /categories/tonga/ */ -}}
 {{- $pager := .Paginate .Pages (partial "wiwi/per-page.html" .) -}}
 {{- partial "wiwi/top.html" . -}}
-{{ partial "wiwi/title.html" (dict "title" (strings.FirstUpper .Title) "icon" "tag") }}
+{{ partial "wiwi/title.html" (dict "title" .Title "icon" "tag") }}
 {{ with .Content }}<article class="post">{{ . }}</article>{{ end }}
 {{ partial "wiwi/list.html" (dict "page" . "pager" $pager) }}
 {{- partial "wiwi/bottom.html" . -}}
