@@ -143,7 +143,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .button:hover{border-color:var(--soft)}.wk .button span{color:var(--soft)}
 .wk .cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:24px 0 16px;padding:0 var(--pad)}
 .wk .cat h1{margin:0}.wk .cat h1,.wk .sheet h1{display:flex;align-items:baseline;gap:16px}.wk h1 .ic{align-self:center}
-.wk .cat>a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
+.wk .cat>a,.wk .more .top a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
 .wk h1 .ic{width:25px;height:25px}.wk h1 .ic.gaming{width:33px;height:24px}
 /* Six buttons across, evenly spread from edge to edge */
 .wk .chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 8px}.wk .chips .button{padding:0 12px}.wk .others{justify-content:flex-start}
@@ -157,6 +157,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .rows a{display:grid;grid-template-columns:18px 6.8em minmax(0,1fr);gap:16px;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--rule);font-size:var(--small);line-height:24px;color:var(--ink);text-decoration:none}
 .wk .rows .on{color:var(--soft)}.wk .rows .what{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk .rows a:hover .what{text-decoration:underline}
+/* More of the same type, under a post on its own page */
+.wk .more .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:-8px 0 16px}
+.wk .more .top h2{font-size:var(--size);line-height:var(--line);margin:0}.wk .more .rows{margin-bottom:-8px}
+.wk .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.wk .tiles a{display:block;aspect-ratio:1;background:var(--quote)}.wk .tiles:is(.books,.movies) a{aspect-ratio:2/3}
+.wk .tiles img{width:100%;height:100%;object-fit:cover}
 .wk .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .wk .wall a{display:block;aspect-ratio:3/4;background:var(--quote)}.wk .wall img{width:100%;height:100%;object-fit:cover}
 .wk .find{display:block;margin:0 0 16px}
@@ -190,6 +196,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .album{display:block}.wk .album>a{margin-bottom:16px}.wk .album>div>p:first-child{margin-top:0}
 .wk blockquote{padding:12px 16px;margin:12px 0}
 .wk .cat{margin:16px 0}
+.wk .more .top{margin:-2px 0 12px}.wk .tiles{gap:16px}
 .wk .rows a{grid-template-columns:18px minmax(0,1fr);gap:0 12px}
 .wk .rows .what{grid-column:2;white-space:normal}
 .wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}.wk .mark .ic{width:12px;height:15px}
@@ -198,6 +205,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    A quote's gap is a clear border, because a margin is lost when the quote is moved down past the cover.
    At 78px by 117px, the cover usually ends 16px above the next line, to match the gap on its right. */
 @media (max-width:480px){
+.wk .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wk .tiles a:nth-child(n+5){display:none}
 .wk :is(.book,.film){display:flow-root}
 .wk :is(.book,.film)>:first-child{float:left;width:78px;margin:0 16px 0 0}
 .wk :is(.book,.film):has(>div>:nth-child(2))>:first-child{margin-bottom:8px}

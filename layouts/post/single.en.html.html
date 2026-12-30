@@ -12,4 +12,5 @@
 {{ if templates.Exists "partials/conversation-link.html" }}{{ partial "conversation-link.html" . }}{{ end -}}
 {{ if .Site.Params.include_conversation }}<script src="https://micro.blog/conversation.js?url={{ .Permalink }}"></script>{{ end -}}
 </div></article>
+{{ partial "wiwi/more.html" (dict "page" . "kind" $kind) }}
 {{- partial "wiwi/bottom.html" . -}}

@@ -1,0 +1,7 @@
+{{- /* The address of a smaller copy of one of the blog's own photos. Any other address stays as it is. Call with (dict "src" . "width" 300) */ -}}
+{{- $src := .src -}}
+{{- $own := replaceRE `^https://(?:cdn\.)?micro\.blog/photos/\d+x/` "" $src -}}
+{{- if findRE `^https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/.*\.(?i:jpe?g|png|webp)$` $own 1 -}}
+  {{- $src = printf "https://cdn.micro.blog/photos/%dx/%s" .width $own -}}
+{{- end -}}
+{{- return $src -}}

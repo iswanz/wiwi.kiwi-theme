@@ -5,9 +5,7 @@
 <h2>{{ .Key }}</h2>
 <div class="wall">
 {{- range $post := .Pages.ByDate.Reverse }}{{ range .Params.photos }}
-{{- $src := . }}
-{{- if findRE `^https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/.*\.(?i:jpe?g|png|webp)$` . 1 }}{{ $src = printf "https://cdn.micro.blog/photos/450x/%s" . }}{{ end }}
-<a href="{{ $post.RelPermalink }}"><img loading="lazy" src="{{ $src }}" alt="{{ partial "wiwi/words.html" $post | truncate 80 }}"></a>
+<a href="{{ $post.RelPermalink }}"><img loading="lazy" src="{{ partial "wiwi/small.html" (dict "src" . "width" 450) }}" alt="{{ partial "wiwi/words.html" $post | truncate 80 }}"></a>
 {{- end }}{{ end }}
 </div>
 {{- end }}

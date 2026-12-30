@@ -1,0 +1,30 @@
+{{- /*
+  Under a post on its own page: more of the same type. The next older ones come
+  first, then the newest if those run out. Pictures if there are enough, or a list
+  of titles. Call with (dict "page" . "kind" "books")
+*/ -}}
+{{- $kind := .kind -}}
+{{- $from := partialCached "wiwi/tiles.html" (dict "page" .page "kind" $kind) $kind -}}
+{{- $newer := first (index $from.newer .page.Permalink | default 0) $from.tiles -}}
+{{- $others := after (index $from.upto .page.Permalink | default 0) $from.tiles -}}
+{{- range $newer -}}{{- $others = $others | append . -}}{{- end -}}
+{{- $pics := where $others "pic" "ne" "" -}}
+{{- $all := .page.Site.GetPage (printf "/all/%s" $kind) -}}
+{{- if and $all $others -}}
+<section class="post more">
+<div class="top"><h2>More {{ lower (substr $all.Title 0 1) }}{{ substr $all.Title 1 }}</h2><a href="{{ $all.RelPermalink }}">Show all</a></div>
+{{ if and (ne $kind "links") (ge (len $pics) 4) -}}
+<div class="tiles {{ $kind }}">
+{{- range first 6 $pics }}
+<a href="{{ .page.RelPermalink }}"><img loading="lazy" src="{{ .pic }}" alt="{{ .words | truncate 80 }}"></a>
+{{- end }}
+</div>
+{{- else -}}
+<ul class="rows">
+{{- range first 4 $others }}
+<li><a href="{{ .page.RelPermalink }}"><i class="ic {{ $kind }}"></i><time class="on" datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "2 Jan 2006" }}</time><span class="what">{{ .words | truncate 100 }}</span></a></li>
+{{- end }}
+</ul>
+{{- end }}
+</section>
+{{- end -}}

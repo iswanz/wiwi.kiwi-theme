@@ -1,0 +1,28 @@
+{{- /*
+  What "More books" and the others choose from: the posts of one type, newest
+  first, each with its page and first picture. A book is there once, by its newest
+  post, and "Currently reading" posts are left out. .newer and .upto hold how many
+  come before a post, without and with the post itself.
+  Call with partialCached and (dict "page" . "kind" "books")
+*/ -}}
+{{- $kind := .kind -}}
+{{- $seen := newScratch -}}
+{{- $tiles := slice -}}
+{{- range partialCached "wiwi/of-type.html" (dict "page" .page "kind" $kind) $kind -}}
+  {{- $seen.SetInMap "newer" .Permalink (len $tiles) -}}
+  {{- $html := partialCached "wiwi/content.html" (dict "page" . "html" .Content "kind" $kind) .Permalink -}}
+  {{- $pic := "" -}}
+  {{- range findRE `<img[^>]*>` $html 1 -}}
+    {{- $pic = partial "wiwi/small.html" (dict "src" (htmlUnescape (replaceRE `^.*?\ssrc="([^"]*)".*$` "$1" .)) "width" 300) -}}
+  {{- end -}}
+  {{- $words := partial "wiwi/words.html" . -}}
+  {{- $book := "" -}}
+  {{- if eq $kind "books" -}}{{- range findRE `micro\.blog/books/[0-9A-Za-z]+` $html 1 -}}{{- $book = . -}}{{- end -}}{{- end -}}
+  {{- $old := and $book (in ($seen.Get "books" | default slice) $book) -}}
+  {{- if not (or $old (and (eq $kind "books") (findRE `(?i)^\W*currently reading` $words 1))) -}}
+    {{- $tiles = $tiles | append (dict "page" . "pic" $pic "words" $words) -}}
+    {{- with $book -}}{{- $seen.Add "books" (slice .) -}}{{- end -}}
+  {{- end -}}
+  {{- $seen.SetInMap "upto" .Permalink (len $tiles) -}}
+{{- end -}}
+{{- return (dict "tiles" $tiles "newer" ($seen.Get "newer" | default dict) "upto" ($seen.Get "upto" | default dict)) -}}
