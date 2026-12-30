@@ -164,13 +164,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .found{min-height:24px;margin:0 0 8px;font-size:var(--small);line-height:24px;color:var(--soft)}
 .wk .found~.rows .what{white-space:normal}.wk .found~.rows a{align-items:start}.wk .found~.rows .ic{margin-top:3px}
 
-/* Bookshelves on the Reading page */
+/* Bookshelves on the Reading page. The mark is on covers that go to a post. */
 .wk .bookshelf.bookshelf{margin:16px 0 0}
 .wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 .wk .bookshelf--variant-grid img.bookshelf__cover{width:100%;aspect-ratio:2/3;object-fit:cover}
 .wk .bookshelf--variant-list .bookshelf__item{grid-template-columns:var(--cover) minmax(0,1fr);gap:24px;align-items:center}
 .wk .bookshelf--variant-list img.bookshelf__cover.bookshelf__cover{width:100%;aspect-ratio:2/3;object-fit:cover}
 .wk .bookshelf__meta a{color:inherit;text-decoration:none}.wk .post h3.bookshelf__title{margin:0;font-size:var(--size);line-height:var(--line)}.wk .bookshelf__by{display:none}
+.wk .mine{position:relative;display:block}
+.wk .mark{position:absolute;right:7px;bottom:7px;filter:drop-shadow(0 0 1px rgba(0,0,0,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.8))}
+.wk .mark .ic{display:block;width:14px;height:18px;background:#fff;filter:none}
 
 @media (max-width:760px){
 :root{--size:17px;--line:27px;--pad:16px;--small:14px;--cover:80px}
@@ -189,6 +192,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .cat{margin:16px 0}
 .wk .rows a{grid-template-columns:18px minmax(0,1fr);gap:0 12px}
 .wk .rows .what{grid-column:2;white-space:normal}
-.wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}
+.wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}.wk .mark .ic{width:12px;height:15px}
 }
 @media print{.wk .head{height:auto;color:inherit;background:none}.wk .shot,.wk .see,.wk .menu,.wk .pager,.wk .to-top,.wk .strip::before,.wk .strip::after,.wk .head::before{display:none}.wk .name a{color:inherit}.wk .tagline{color:inherit}}

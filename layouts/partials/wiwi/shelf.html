@@ -1,7 +1,7 @@
 {{- /*
   On the Reading page's finished shelf, a cover goes to the blog's own post about
-  that book: the newest one with a 📚 that links to that book and no other. A cover
-  without one still goes to Micro.blog. Call with (dict "page" . "html" .Content)
+  that book: the newest one with a 📚 that links to that book and no other. It gets
+  a small page icon. A cover without a post still goes to Micro.blog. Call with (dict "page" . "html" .Content)
 */ -}}
 {{- $html := .html -}}
 {{- range findRE `(?s)^.*<h[1-6][^>]*id="finished` $html 1 -}}
@@ -13,7 +13,7 @@
       {{- $old := printf `<a href="%s">` (index $books 0) -}}
       {{- if in $shelf $old -}}
         {{- $new := printf `<a href="%s">` .RelPermalink -}}
-        {{- $shelf = replaceRE (printf `title="([^"]*)">(\s*)%s` $old) (printf `title="$1">$2<a href="%s" aria-label="$1: my post">` .RelPermalink) $shelf -}}
+        {{- $shelf = replaceRE (printf `title="([^"]*)">(\s*)%s` $old) (printf `title="$1">$2<a class="mine" href="%s" aria-label="$1: my post"><span class="mark"><i class="ic page"></i></span>` .RelPermalink) $shelf -}}
         {{- $shelf = replace $shelf $old $new -}}
       {{- end -}}
     {{- end -}}
