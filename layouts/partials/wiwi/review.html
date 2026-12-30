@@ -1,0 +1,12 @@
+{{- /*
+  The address of the book on Micro.blog, if this post is a review of it: it has a
+  📚, links to one book and no other, and doesn't start "Currently reading".
+  Nothing if not. The Reading page and "More books" both go by this.
+  Call with partialCached, the post, and its .Permalink
+*/ -}}
+{{- $books := uniq (findRE `https://micro\.blog/books/[0-9A-Za-z]+` .RawContent) -}}
+{{- $review := "" -}}
+{{- if and (eq (len $books) 1) (in .RawContent "📚") -}}
+  {{- if not (findRE `(?i)^\W*currently reading` (partial "wiwi/words.html" .) 1) -}}{{- $review = index $books 0 -}}{{- end -}}
+{{- end -}}
+{{- return $review -}}

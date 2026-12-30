@@ -1,8 +1,8 @@
 {{- /*
   What "More books" and the others choose from: the posts of one type, newest
-  first, each with its page and first picture. A book is there once, by its newest
-  post, and "Currently reading" posts are left out. .newer and .upto hold how many
-  come before a post, without and with the post itself.
+  first, each with its page and first picture. For books, only reviews (see
+  review.html), and each book once, by its newest one. .newer and .upto hold how
+  many come before a post, without and with the post itself.
   Call with partialCached and (dict "page" . "kind" "books")
 */ -}}
 {{- $kind := .kind -}}
@@ -17,9 +17,12 @@
   {{- end -}}
   {{- $words := partial "wiwi/words.html" . -}}
   {{- $book := "" -}}
-  {{- if eq $kind "books" -}}{{- range findRE `micro\.blog/books/[0-9A-Za-z]+` $html 1 -}}{{- $book = . -}}{{- end -}}{{- end -}}
-  {{- $old := and $book (in ($seen.Get "books" | default slice) $book) -}}
-  {{- if not (or $old (and (eq $kind "books") (findRE `(?i)^\W*currently reading` $words 1))) -}}
+  {{- $wanted := true -}}
+  {{- if eq $kind "books" -}}
+    {{- $book = partialCached "wiwi/review.html" . .Permalink -}}
+    {{- $wanted = and $book (not (in ($seen.Get "books" | default slice) $book)) -}}
+  {{- end -}}
+  {{- if $wanted -}}
     {{- $tiles = $tiles | append (dict "page" . "pic" $pic "words" $words) -}}
     {{- with $book -}}{{- $seen.Add "books" (slice .) -}}{{- end -}}
   {{- end -}}
