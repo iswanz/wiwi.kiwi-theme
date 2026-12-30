@@ -1,3 +1,7 @@
+{{- /* Call with a page. Archive and Photos are really the home page, so they call it with (dict "page" . "name" "Archive" "link" "/archive/") */ -}}
+{{- $page := . }}{{ $name := "" }}{{ $link := "" }}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $name = .name }}{{ $link = .link | absURL }}{{ end }}
+{{- with $page -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang | default "en" }}">
 <head>
@@ -6,14 +10,14 @@
 <meta name="color-scheme" content="light dark">
 {{- $title := .Title | default .Site.Title }}
 {{- $about := .Summary | plainify | htmlUnescape }}
-{{- if .IsHome }}{{ $title = .Site.Title }}{{ $about = .Site.Params.itunes_description | default "" | plainify | htmlUnescape }}{{ end }}
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ delimit (first 5 (split $about " ")) " " }} … | {{ .Site.Title }}{{ end }}</title>
+{{- if .IsHome }}{{ $title = $name | default .Site.Title }}{{ $about = .Site.Params.itunes_description | default "" | plainify | htmlUnescape }}{{ end }}
+<title>{{ if $name }}{{ $name }} | {{ .Site.Title }}{{ else if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ with trim $about " \n" }}{{ delimit (first 5 (split . " ")) " " }} …{{ else }}{{ $page.Date.Format "2 January 2006" }}{{ end }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $about }}">
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $about | truncate 160 }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $link | default .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 {{- with .Params.photos }}{{ range first 4 . }}
 <meta property="og:image" content="{{ . }}">{{ end }}
@@ -23,7 +27,7 @@
 <meta property="og:image" content="{{ . }}">{{ end }}{{ end }}{{ end }}
 {{- with .Site.Params.fediverse_creator }}
 <meta name="fediverse:creator" content="{{ . }}">{{ end }}
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $link | default .Permalink }}">
 <link rel="alternate" type="application/rss+xml" href="{{ "feed.xml" | absURL }}" title="{{ .Site.Title }}">
 <link rel="preload" as="font" type="font/woff2" href="/wiwi/iosevka-aile.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/wiwi/cigar.woff2" crossorigin>
@@ -34,11 +38,11 @@
 {{- with resources.Get "wiwi/theme.js" | minify | fingerprint "md5" }}
 <script defer src="{{ .RelPermalink }}"></script>{{ end }}
 {{- /*
-  Micro.blog's own tags, your Custom CSS and the plug-ins' files. The Font
-  Awesome stylesheet is left out: this theme draws its own icons, and the file
-  is 97 KB.
+  Micro.blog's own tags, your Custom CSS and the plug-ins' files. Left out:
+  the Font Awesome stylesheet (97 KB), as this theme draws its own icons, and a
+  second "canonical" address, which is wrong on Archive and Photos.
 */ -}}
-{{ partial "microblog_head.html" . | replaceRE `<link rel="stylesheet" href="[^"]*/css/all\.min\.css[^"]*">` "" | replaceRE `\n\s*\n+` "\n" | safeHTML }}
+{{ partial "microblog_head.html" . | replaceRE `<link rel="(?:stylesheet" href="[^"]*/css/all\.min\.css|canonical)[^>]*>` "" | safeHTML }}
 {{- with .Site.Params.custom_head_html }}{{ . | safeHTML }}{{ end }}
 </head>
 <body class="wk">
@@ -49,7 +53,7 @@
 <a class="see" hidden title="See the post this photo came from" aria-label="See the post this photo came from"><i class="ic grow"></i></a>
 <div class="strip">
 {{ with .Site.Params.custom_avatar | default .Site.Author.avatar }}<img class="face u-photo" src="{{ . }}" alt="" width="40" height="40">{{ end }}
-<div class="words">{{ $tag := cond .IsHome "h1" "p" }}{{ printf `<%s class="name"><a class="p-name u-url" rel="home" href="/">%s</a></%s>` $tag (htmlEscape .Site.Title) $tag | safeHTML }}<p class="tagline">{{ .Site.Params.wiwi_tagline | default "ee on the internets" }}</p></div>
+<div class="words">{{ $tag := cond (and .IsHome (not $name)) "h1" "p" }}{{ printf `<%s class="name"><a class="p-name u-url" rel="home" href="/">%s</a></%s>` $tag (htmlEscape .Site.Title) $tag | safeHTML }}<p class="tagline">{{ .Site.Params.wiwi_tagline | default "ee on the internets" }}</p></div>
 <details class="menu"><summary aria-label="Menu"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M2 3h20M2 10h20M2 17h20"/></svg></summary>
 <nav class="panel" aria-label="Menu">
 {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>
@@ -58,9 +62,10 @@
 {{- /* The words come from the Custom Footer box in Micro.blog. Its scripts go at the end of the page, in bottom.html. */ -}}
 {{ if templates.Exists "partials/custom_footer.html" }}{{ partial "custom_footer.html" . | replaceRE `(?s)<script.*?</script>|<noscript.*?</noscript>|<style.*?</style>` "" | safeHTML }}{{ end }}
 {{- $links := slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "bluesky" "Bluesky") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
-{{- range $links }}{{ $label := index . 1 }}{{ $url := index $.Site.Params (printf "social_%s" (index . 0)) }}{{ if eq (index . 0) "bluesky" }}{{ $url = $.Site.Params.wiwi_bluesky | default $url | default "https://bsky.app/profile/iswanz.wiwi.kiwi" }}{{ end }}{{ with $url }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}{{ end -}}
+{{- range $links }}{{ $label := index . 1 }}{{ $url := index $page.Site.Params (printf "social_%s" (index . 0)) }}{{ if eq (index . 0) "bluesky" }}{{ $url = $page.Site.Params.wiwi_bluesky | default $url | default "https://bsky.app/profile/iswanz.wiwi.kiwi" }}{{ end }}{{ if eq $url "none" }}{{ $url = "" }}{{ end }}{{ with $url }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}{{ end -}}
 </div>
 </nav></details>
 </div>
 </header>
 <main>
+{{- end }}

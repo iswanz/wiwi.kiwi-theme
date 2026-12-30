@@ -1,9 +1,5 @@
 {{- /* All posts of one type, such as /all/books/. Which type comes from "shows" in the page's front matter. */ -}}
-{{- $posts := slice -}}
-{{- range where .Site.Pages.ByDate.Reverse "Type" "post" -}}
-  {{- if eq (partialCached "wiwi/kind.html" . .Permalink) $.Params.shows -}}{{- $posts = $posts | append . -}}{{- end -}}
-{{- end -}}
-{{- $pager := .Paginate $posts (int (.Site.Params.wiwi_posts_per_page | default .Site.Params.posts_per_page | default 10)) -}}
+{{- $pager := .Paginate (partialCached "wiwi/of-type.html" (dict "page" . "kind" .Params.shows) .Params.shows) (partial "wiwi/per-page.html" .) -}}
 {{- partial "wiwi/top.html" . -}}
 {{ partial "wiwi/title.html" (dict "title" .Title "icon" .Params.shows) }}
 {{ partial "wiwi/list.html" (dict "page" . "pager" $pager) }}

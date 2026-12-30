@@ -17,7 +17,12 @@
     photo.className = 'shot';
     photo.alt = '';
     photo.style.objectPosition = `50% ${38 + Math.random() * 20}%`; // around the middle
-    photo.onload = () => photo.classList.add('in');
+    photo.onload = () => {
+      photo.classList.add('in');
+      const see = head.querySelector('.see');
+      see.href = '/' + post;
+      see.hidden = false;
+    };
     photo.onerror = () => { photo.remove(); if (tries > 1) show(list, tries - 1); };
     photo.src = copy(innerWidth <= 760 ? 600 : wide ? 1024 : 768);
     head.prepend(photo);
@@ -29,10 +34,6 @@
       root.classList.add('lit');
     };
     pixel.src = copy(1);
-
-    const see = head.querySelector('.see');
-    see.href = '/' + post;
-    see.hidden = false;
   };
 
   // The list is kept in the browser, so the photo can start loading straight
@@ -50,11 +51,12 @@
   }).catch(() => {});
 })();
 
-// 2. Menu: close it when you click elsewhere or press Escape
+// 2. Menu: close it when you click elsewhere, tab past it or press Escape
 (() => {
   const menu = document.querySelector('.menu');
   if (!menu) return;
   document.addEventListener('click', (event) => { if (!menu.contains(event.target)) menu.open = false; });
+  menu.addEventListener('focusout', (event) => { if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false; });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
@@ -107,9 +109,20 @@ playVideos(document);
     const reply = await fetch(older().href).catch(() => ({}));
     if (!reply.ok) return false;
     const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
-    const added = [...page.querySelectorAll('.posts > .post')];
+    // skip any already here: a post published while you read moves the rest along
+    const link = (post) => post.querySelector('.date').pathname;
+    const here = new Set(posts().map(link));
+    const added = [...page.querySelectorAll('.posts > .post')].filter((post) => !here.has(link(post)));
     pager.before(...added);
-    pager.replaceChildren(...page.querySelectorAll('.pager .older'));
+    // scripts in posts, such as Bluesky's, only run if they are made again
+    added.forEach((post) => post.querySelectorAll('script').forEach((old) => {
+      const script = document.createElement('script');
+      for (const { name, value } of old.attributes) script.setAttribute(name, value);
+      script.text = old.text;
+      old.replaceWith(script);
+    }));
+    const next = page.querySelector('.pager .older');
+    if (next) older().href = next.getAttribute('href'); else older().remove();
     pages++;
     added.forEach(playVideos);
     return true;
@@ -136,9 +149,9 @@ playVideos(document);
       if (post) {
         const put = () => scrollBy({ top: post.getBoundingClientRect().top - place[2], behavior: 'instant' });
         put();
-        // some older pictures have no size set, so put it right again once they are in
-        await Promise.all([...post.querySelectorAll('img')].map((img) => { img.loading = 'eager'; return img.decode().catch(() => {}); }));
-        put();
+        // some older pictures have no size set, so put it right again once they are in, unless the reader has moved on
+        const at = scrollY;
+        Promise.all([...post.querySelectorAll('img')].map((img) => { img.loading = 'eager'; return img.decode().catch(() => {}); })).then(() => { if (scrollY === at) put(); });
       }
     }
     if (older()) watch.observe(pager);

@@ -11,8 +11,8 @@
     {{- if and (findRE `/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\.(?i:jpe?g|png|webp)"` . 1) (findRE `width="(?:450" height="600|600" height="450)"` . 1) -}}
       {{- $src := replaceRE `^.*?src="(?:https://micro\.blog/photos/[0-9]+x/)?([^"]*)".*$` "$1" . -}}
       {{- $src = replaceRE `^/?uploads/` "" (strings.TrimPrefix $base $src) -}}
-      {{- $list = $list | append (slice (slice $src (strings.TrimPrefix "/" $post.RelPermalink) (cond (in . `width="600"`) 1 0))) -}}
+      {{- $list = $list | append (slice $src (strings.TrimPrefix "/" $post.RelPermalink) (cond (in . `width="600"`) 1 0) | jsonify) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $list | jsonify -}}
+[{{ delimit $list "," | safeHTML }}]

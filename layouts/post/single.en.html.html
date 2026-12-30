@@ -1,12 +1,12 @@
 {{- /* One post on its own page */ -}}
-{{- $kind := partialCached "wiwi/kind.html" . .Permalink -}}
+{{- $kind := index (partialCached "wiwi/kinds.html" .) .Permalink -}}
 {{- partial "wiwi/top.html" . -}}
 <article class="post one"><div class="h-entry">
 {{ partial "wiwi/when.html" (dict "page" . "kind" $kind) }}
 {{ with .Title }}<h1 class="p-name">{{ . }}</h1>{{ end }}
 {{- with .Site.Author.name }}<span class="p-author" hidden>{{ . }}</span>{{ end }}
 {{ if templates.Exists "partials/microhook-before-post-content.html" }}{{ partial "microhook-before-post-content.html" . }}{{ end -}}
-<div class="e-content">{{ partial "wiwi/content.html" (dict "page" . "html" .Content "kind" $kind) }}</div>
+<div class="e-content">{{ partialCached "wiwi/content.html" (dict "page" . "html" .Content "kind" $kind) .Permalink }}</div>
 {{ if templates.Exists "partials/microhook-after-post-content.html" }}{{ partial "microhook-after-post-content.html" . }}{{ end -}}
 {{ if templates.Exists "partials/reply-by-email.html" }}{{ partial "reply-by-email.html" . }}{{ end -}}
 {{ if templates.Exists "partials/conversation-link.html" }}{{ partial "conversation-link.html" . }}{{ end -}}

@@ -1,0 +1,7 @@
+{{- /* Every post of one type, newest first. Call with partialCached and (dict "page" . "kind" "books") */ -}}
+{{- $kinds := partialCached "wiwi/kinds.html" .page -}}
+{{- $posts := slice -}}
+{{- range where .page.Site.Pages.ByDate.Reverse "Type" "post" -}}
+  {{- if eq (index $kinds .Permalink) $.kind -}}{{- $posts = $posts | append . -}}{{- end -}}
+{{- end -}}
+{{- return $posts -}}

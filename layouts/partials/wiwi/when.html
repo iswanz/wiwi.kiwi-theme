@@ -1,9 +1,8 @@
-{{- /* The icon and date above a post. Call with (dict "page" . "kind" "books" "link" true) */ -}}
-{{- $names := dict "pictures" "pictures" "books" "books" "music" "music" "movies" "movies" "links" "links and stories" -}}
+{{- /* The icon and date above a post. Call with (dict "page" . "kind" "books") */ -}}
 {{- $all := .page.Site.GetPage (printf "/all/%s" .kind) -}}
 <div class="when">
 {{- if $all -}}
-<a class="type" href="{{ $all.RelPermalink }}" title="Show all {{ index $names .kind }}" aria-label="Show all {{ index $names .kind }}"><i class="ic {{ .kind }}"></i></a>
+<a class="type" href="{{ $all.RelPermalink }}" title="Show all {{ lower $all.Title }}" aria-label="Show all {{ lower $all.Title }}"><i class="ic {{ .kind }}"></i></a>
 {{- else -}}
 <span class="type"><i class="ic {{ .kind }}"></i></span>
 {{- end -}}

@@ -29,16 +29,21 @@
 {{- /* Smaller copies of photos, and galleries, from the Auto Resize Photos plug-in */ -}}
 {{- if templates.Exists "partials/photos-resize.html" -}}
   {{- $html = partial "photos-resize.html" $html -}}
-  {{- $html = replaceRE `<span class="photos-gallery">(<a [^>]*><img[^>]*/photos/768x/)` `<span class="photos-gallery tall">$1` $html -}}
+  {{- /* Taller than wide: the first photo gets the tall layout */ -}}
+  {{- range uniq (findRE `<span class="photos-gallery"><a [^>]*><img [^>]*width="[0-9]+" height="[0-9]+"` $html) -}}
+    {{- if lt (int (replaceRE `^.* width="0*([0-9]+)" height.*$` "$1" .)) (int (replaceRE `^.* height="0*([0-9]+)"$` "$1" .)) -}}
+      {{- $html = replace $html . (replace . `"photos-gallery"` `"photos-gallery tall"`) -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- /* A photo or gallery that comes straight after words needs a gap above it */ -}}
 {{- $html = replaceRE `([^>\s]|</a>|</em>|</strong>|<br\s*/?>)(\s*<(?:span|div) class="photos-gallery)` `$1$2 after` $html -}}
 {{- $html = replaceRE `([^>\s]|</em>|</strong>|<br\s*/?>)(\s*<a href="[^"]*" class="photo-original)` `$1$2 after` $html -}}
 
-{{- /* Quotes: add quotation marks only where there are none */ -}}
+{{- /* Quotes: add quotation marks only to plain paragraphs that have none. Ones that end with a name are left alone */ -}}
 {{- range uniq (findRE `(?s)<blockquote>.*?</blockquote>` $html) -}}
-  {{- if not (findRE `["“”]` (plainify . | htmlUnescape) 1) -}}
+  {{- if not (or (findRE `["“”]|^\s*[‘']` (plainify . | htmlUnescape) 1) (findRE `<(?:[uo]l|h[1-6]|pre|table|cite)|<blockquote>(?s:.*)<blockquote|<(?:p|br ?/?)>\s*[-–—]` . 1)) -}}
     {{- $html = replace $html . (replaceRE `^<blockquote>` `<blockquote class="add">` .) -}}
   {{- end -}}
 {{- end -}}
@@ -59,7 +64,7 @@
 
 {{- /* Movies and music with one picture: the poster or album cover beside the text */ -}}
 {{- if in (slice "movies" "music") $kind -}}
-  {{- $pics := findRE `<a [^>]*class="photo-original"[^>]*><img[^>]*></a>|<img[^>]*src="https?://[^"/]+/uploads/[^"]*"[^>]*>` $html -}}
+  {{- $pics := findRE `<a [^>]*>\s*<img[^>]*>\s*</a>|<img[^>]*src="https?://[^"/]+/uploads/[^"]*"[^>]*>` $html -}}
   {{- if and (eq (len $pics) 1) (eq (len (findRE `<img` $html)) 1) -}}
     {{- $pic := index $pics 0 -}}
     {{- $rest := replaceRE `<p>(?:\s|<br\s*/?>)*</p>` "" (replace $html $pic "") -}}
@@ -71,11 +76,11 @@
       {{- $below = delimit (after 1 $parts) "" -}}
     {{- end -}}
     {{- $size := cond (eq $kind "movies") 450 600 -}}
-    {{- if not (in $pic "photo-original") -}}
+    {{- if hasPrefix $pic "<img" -}}
       {{- /* a picture that was given its own size in the post: use this layout instead */ -}}
       {{- $pic = replaceRE `^.*?src="([^"]*)".*$` (printf `<a href="$1" class="photo-original" title="Open original photo"><img loading="lazy" src="https://cdn.micro.blog/photos/%dx/$1" alt=""></a>` $size) $pic -}}
     {{- end -}}
-    {{- $pic = replaceRE `/photos/[0-9]+x/` (printf `/photos/%dx/` $size) $pic -}}
+    {{- $pic = replaceRE `src="(?:https://(?:cdn\.)?micro\.blog/photos/[0-9]+x/)?(https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/)` (printf `src="https://cdn.micro.blog/photos/%dx/$1` $size) $pic -}}
     {{- $html = printf `<div class="beside %s">%s<div>%s</div></div>%s` (cond (eq $kind "movies") "film" "album") $pic $rest $below -}}
   {{- end -}}
 {{- end -}}

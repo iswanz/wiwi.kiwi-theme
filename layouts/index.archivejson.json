@@ -14,7 +14,7 @@
 			"content_text": {{ .Plain | htmlUnescape | jsonify }},
 			"date_published": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
 			"url": {{ .Permalink | jsonify }},
-			"_kind": {{ partialCached "wiwi/kind.html" . .Permalink | jsonify }}
+			"_kind": {{ index (partialCached "wiwi/kinds.html" .) .Permalink | jsonify }}
 		}
 		{{- end }}
 	]

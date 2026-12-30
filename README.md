@@ -55,9 +55,9 @@ Remove the plug-in in Micro.blog. If Mythos is still installed, its design comes
 
 ## Changing things
 
-- **Tagline, Bluesky link and posts per page:** in this plug-in's settings. Posts per page is how many arrive at a time as you scroll.
+- **Tagline, Bluesky link and posts per page:** in this plug-in's settings. Posts per page is how many arrive at a time as you scroll. Type `none` for no Bluesky link.
 - **Small print in the menu:** the Custom Footer box in Micro.blog, as before.
-- **Links in the menu:** your pages in Micro.blog. If Mythos is installed, any other social links set there appear too.
+- **Links in the menu:** your pages in Micro.blog. Pages you add, rename, reorder or remove there change here by themselves, and so do links to other sites. If Mythos is installed, any other social links set there appear too.
 - **Colours, sizes and spacing:** near the top of `assets/wiwi/theme.css`. Your Custom CSS still loads after it, so you can also try things there.
 
 ## How it decides what type a post is
@@ -71,11 +71,11 @@ It looks at each post and takes the first of these that fits:
 5. **Pictures:** a photo or video, and no title.
 6. **Links and stories:** everything else, including titled posts with photos.
 
-The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page: `/all/pictures/`, `/all/books/`, `/all/music/`, `/all/movies/` and `/all/links/`.
+Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page: `/all/pictures/`, `/all/books/`, `/all/music/`, `/all/movies/` and `/all/links/`.
 
 ## The photo behind the title
 
-It is picked at random on every load, from every photo uploaded with Sunlit. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450).
+It is picked at random on every load, from every photo uploaded with Sunlit. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450), so cropped photos and screenshots are left out.
 
 The colour is the photo's own average. Micro.blog's photo server makes a copy that is one pixel in size, and the page stretches that behind the strip and the icons. Browns are turned towards dusk purple.
 
@@ -83,7 +83,7 @@ The colour is the photo's own average. Micro.blog's photo server makes a copy th
 
 All of this happens as the page is built. The posts themselves, and your RSS and JSON feeds, stay as they are.
 
-- Adds quotation marks to quotes that have none.
+- Adds quotation marks to quotes that have none. Quotes with a list, a heading or a line starting with a dash (often the person's name) are left alone.
 - Puts book covers, posters and album covers beside the text.
 - Shows older photo collections as galleries.
 - Repairs photos saved with an address that only worked on the home page.
@@ -108,7 +108,9 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 - The file names ending in `.en.html.html` are deliberate. They make these templates win over Mythos and Auto Resize Photos, whichever order Micro.blog loads them in. They only work on a blog set to English.
 - The gallery styles in `theme.css` replace the ones in Auto Resize Photos. The pop-up is still that plug-in's.
 - `opengraph.html` is the card Micro.blog draws when someone shares a link to a post without a photo. Mythos has one too, so which one is used isn't certain while both are installed.
-- Tested on Hugo 0.91.2 and 0.117 with all 192 posts, with and without Mythos, in Chrome only.
+- Tested on Hugo 0.91.2 and 0.117 with all 192 posts and about 60 made-up ones, with and without Mythos, in Chrome only. Micro.blog lets you choose either version.
+- When testing a change with Hugo on your own computer, leave out `--quiet`. On 0.117 it hides the error when a build fails.
+- A new type of post needs three things: a rule in `kind.html`, a page in `content/all/`, and an icon in `theme.css`. Also add its name to the lists in `chips.html`.
 
 ## Licences
 

@@ -3,7 +3,7 @@
   A category with one of those names always wins. Otherwise it goes by what is
   in the post. Titled posts with photos count as stories, so they go in links.
 */ -}}
-{{- $raw := .RawContent -}}
+{{- $raw := replaceRE "(?s)```.*?```|`[^`\\n]+`" "" (printf "%s %s" .Title .RawContent) -}}
 {{- $cats := slice -}}
 {{- range .Params.categories -}}{{- $cats = $cats | append (lower .) -}}{{- end -}}
 {{- $kind := "" -}}

@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk{margin:0;background:var(--behind);color:var(--ink);font:400 var(--size)/var(--line) Aile,"Iosevka Aile","Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
 .wk .site{max-width:calc(var(--width) + 48px);margin:0 auto;padding:var(--gap) 24px 24px}
 .wk p{margin:0 0 16px}.wk a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}.wk a:hover{color:var(--ink)}
-.wk img,.wk video{display:block;max-width:100%;height:auto}.wk iframe{display:block;max-width:100%;border:0}
+.wk img,.wk video{display:block;max-width:100%;height:auto}.wk audio{max-width:100%}.wk iframe{display:block;max-width:100%;border:0}
 .wk :focus-visible{outline:2px solid #6f8bb5;outline-offset:3px}
 .wk hr{border:0;border-top:1px solid var(--rule);margin:32px 0;opacity:1}
 .wk b,.wk strong{font-weight:700}.wk li{margin:0 0 8px}.wk pre{overflow-x:auto;padding:16px 24px;background:var(--quote);font-size:var(--small);line-height:24px}
@@ -143,7 +143,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .find{display:block;margin:0 0 16px}
 .wk .find input{width:100%;height:56px;margin:0;padding:0 16px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}
 .wk .found{min-height:24px;margin:0 0 16px;font-size:var(--small);line-height:24px;color:var(--soft)}
-.wk .found~.rows .what{white-space:normal}.wk .found~.rows a{grid-template-columns:18px 6.8em minmax(0,1fr);align-items:start}.wk .found~.rows .ic{margin-top:3px}
+.wk .found~.rows .what{white-space:normal}.wk .found~.rows a{align-items:start}.wk .found~.rows .ic{margin-top:3px}
 
 /* Bookshelves on the Reading page */
 .wk .bookshelf.bookshelf{margin:16px 0 0}
@@ -168,7 +168,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .album{display:block}.wk .album>a{margin-bottom:16px}.wk .album>div>p:first-child{margin-top:0}
 .wk blockquote{padding:12px 16px;margin:12px 0}
 .wk .cat{margin:16px 0}
-.wk .rows a,.wk .found~.rows a{grid-template-columns:18px minmax(0,1fr);gap:0 12px}
+.wk .rows a{grid-template-columns:18px minmax(0,1fr);gap:0 12px}
 .wk .rows .what{grid-column:2;white-space:normal}
 .wk .bookshelf.bookshelf--variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.wk .bookshelf--variant-list .bookshelf__item{gap:16px}
 }

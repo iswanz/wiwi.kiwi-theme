@@ -1,0 +1,4 @@
+{{- /* The type of every post, worked out once: use (index (partialCached "wiwi/kinds.html" .) .Permalink) */ -}}
+{{- $kinds := newScratch -}}
+{{- range .Site.RegularPages -}}{{- $kinds.SetInMap "all" .Permalink (partial "wiwi/kind.html" .) -}}{{- end -}}
+{{- return ($kinds.Get "all" | default dict) -}}

@@ -1,13 +1,14 @@
 {{- /* The Archive page: every post on one line, by month */ -}}
-{{- partial "wiwi/top.html" . -}}
+{{- $name := "Archive" }}{{ range where .Site.Menus.main "URL" "/archive/" }}{{ $name = .Name }}{{ end -}}
+{{- partial "wiwi/top.html" (dict "page" . "name" $name "link" "/archive/") -}}
 <article class="post sheet">
-<h1><i class="ic page"></i>Archive</h1>
+<h1><i class="ic page"></i>{{ $name }}</h1>
 {{ partial "wiwi/chips.html" . }}
 {{- range (where .Site.Pages "Type" "post").GroupByDate "January 2006" }}
 <h2>{{ .Key }}</h2>
 <ul class="rows">
 {{- range .Pages.ByDate.Reverse }}
-<li><a href="{{ .RelPermalink }}"><i class="ic {{ partialCached "wiwi/kind.html" . .Permalink }}"></i><span class="on">{{ .Date.Format "2 January" }}</span><span class="what">{{ partial "wiwi/words.html" . | truncate 100 }}</span></a></li>
+<li><a href="{{ .RelPermalink }}"><i class="ic {{ index (partialCached "wiwi/kinds.html" .) .Permalink }}"></i><span class="on">{{ .Date.Format "2 January" }}</span><span class="what">{{ partial "wiwi/words.html" . | truncate 100 }}</span></a></li>
 {{- end }}
 </ul>
 {{- end }}

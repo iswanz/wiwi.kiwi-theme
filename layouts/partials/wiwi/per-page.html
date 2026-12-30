@@ -1,0 +1,4 @@
+{{- /* How many posts to load at a time. Takes the first number in the setting, so a typo can't stop the blog building */ -}}
+{{- $n := 10 -}}
+{{- range findRE `[1-9][0-9]*` (printf "%v" (.Site.Params.wiwi_posts_per_page | default .Site.Params.posts_per_page)) 1 -}}{{- $n = int . -}}{{- end -}}
+{{- return $n -}}

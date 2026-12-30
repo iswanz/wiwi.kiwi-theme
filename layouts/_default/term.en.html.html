@@ -1,5 +1,5 @@
 {{- /* A category, such as /categories/tonga/ */ -}}
-{{- $pager := .Paginate .Pages (int (.Site.Params.wiwi_posts_per_page | default .Site.Params.posts_per_page | default 10)) -}}
+{{- $pager := .Paginate .Pages (partial "wiwi/per-page.html" .) -}}
 {{- partial "wiwi/top.html" . -}}
 {{ partial "wiwi/title.html" (dict "title" .Title "icon" "tag") }}
 {{ with .Content }}<article class="post">{{ . }}</article>{{ end }}

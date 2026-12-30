@@ -9,15 +9,17 @@
 (() => {
   const box = document.querySelector('.find input'), found = document.querySelector('.found'), rows = document.querySelector('.rows');
   let posts;
+  // so that maori finds Māori, and don't finds don’t
+  const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’ʻʼ`]/g, "'").toLowerCase();
   const search = () => {
-    const words = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const hits = words.length && posts ? posts.filter((post) => words.every((word) => (post.title + ' ' + post.content_text).toLowerCase().includes(word))) : [];
+    const words = plain(box.value).trim().split(/\s+/).filter(Boolean);
+    const hits = words.length && posts ? posts.filter((post) => words.every((word) => post._plain.includes(word))) : [];
     found.textContent = !words.length ? '' : !posts ? 'Loading posts…' : hits.length === 1 ? '1 post' : hits.length + ' posts';
     rows.replaceChildren(...hits.map((post) => {
       const row = document.createElement('li'), link = document.createElement('a'), icon = document.createElement('i'), when = document.createElement('span'), what = document.createElement('span');
       const text = post.content_text.replace(/\s+/g, ' ').trim();
       // start just before the first match, so you can see why the post is here
-      const at = Math.max(0, text.toLowerCase().indexOf(words[0]) - 40);
+      const at = Math.max(0, plain(text).indexOf(words[0]) - 40);
       link.href = post.url;
       icon.className = 'ic ' + (post._kind || 'links');
       when.className = 'on';
@@ -33,7 +35,7 @@
   box.addEventListener('input', () => { search(); history.replaceState(null, '', box.value ? '?q=' + encodeURIComponent(box.value) : location.pathname); });
   box.form.addEventListener('submit', (event) => event.preventDefault());
   search();
-  fetch('/archive/index.json').then((reply) => reply.json()).then((data) => { posts = data.items; search(); }).catch(() => { found.textContent = 'Search isn’t working just now. Please try again later.'; });
+  fetch('/archive/index.json').then((reply) => reply.json()).then((data) => { posts = data.items; posts.forEach((post) => { post._plain = plain(post.title + ' ' + post.content_text); }); search(); }).catch(() => { found.textContent = 'Search isn’t working just now. Please try again later.'; });
   if (!box.value) box.focus();
 })();
 </script>
