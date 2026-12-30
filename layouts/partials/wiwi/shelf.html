@@ -14,7 +14,7 @@
       {{- $old := printf `<a href="%s">` $book -}}
       {{- if in $shelf $old -}}
         {{- $new := printf `<a href="%s">` .RelPermalink -}}
-        {{- $shelf = replaceRE (printf `title="([^"]*)">(\s*)%s` $old) (printf `title="$1">$2<a class="mine" href="%s" aria-label="$1: my post"><span class="mark"><i class="ic page"></i></span>` .RelPermalink) $shelf -}}
+        {{- $shelf = replaceRE (printf `title="([^"]*)">(\s*)%s` $old) (printf `title="$1">$2<a class="mine" href="%s" aria-label="$1: my post">%s` .RelPermalink (partial "wiwi/mark.html" .)) $shelf -}}
         {{- $shelf = replace $shelf $old $new -}}
       {{- end -}}
     {{- end -}}

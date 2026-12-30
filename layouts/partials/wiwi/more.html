@@ -16,7 +16,7 @@
 {{ if and (ne $kind "links") (ge (len $pics) 4) -}}
 <div class="tiles {{ $kind }}">
 {{- range first 6 $pics }}
-<a href="{{ .page.RelPermalink }}"><img loading="lazy" src="{{ .pic }}" alt="{{ .words | truncate 80 }}">{{ if eq $kind "books" }}<span class="mark"><i class="ic page"></i></span>{{ end }}</a>
+<a href="{{ .page.RelPermalink }}"><img loading="lazy" src="{{ .pic }}" alt="{{ .words | truncate 80 }}">{{ if eq $kind "books" }}{{ partial "wiwi/mark.html" . }}{{ end }}</a>
 {{- end }}
 </div>
 {{- else -}}
