@@ -65,15 +65,15 @@ If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Myth
 
 It looks at each post and takes the first of these that fits:
 
-1. **Its categories.** A category with the same name as a type overrules everything else: `Pictures`, `Books`, `Music`, `Movies & TV` (or `Movies`), `Gaming`, or `Links and stories` (or `Links`). Capitals don't matter.
+1. **Its categories.** A category with the same name as a type overrules everything else: `Pictures`, `Books`, `Music`, `Movies & TV` (or `Movies`), `Gaming`, or `Stories` (or `Links`). Capitals don't matter.
 2. **Books:** a link to a Micro.blog book, a 📚, or the category `review-books`.
 3. **Movies & TV:** a link to TMDB or Letterboxd, a 🍿, a 🎬 or a 📺.
 4. **Music:** an Apple Music, Spotify or Bandcamp link or player, or the `musiclinks` shortcode.
 5. **Gaming:** a 🎮 or a 🕹, a mention of PS5 (or another PlayStation number), a link to a site ending in `.game`, or a link to Steam, the PlayStation Store, Backloggd or IGDB.
 6. **Pictures:** the category `photos`, which Micro.blog can add to photo posts by itself, or a photo or video and no title.
-7. **Links and stories:** everything else. To show a story with photos here, put it in a category called `Links`.
+7. **Stories:** everything else, including links. To show a story with photos here, put it in a category called `Stories`.
 
-Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page, such as `/all/gaming/`. The one for Movies & TV is `/all/movies/`.
+Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Each type has a page, such as `/all/gaming/`. The one for Movies & TV is `/all/movies/`, and the one for Stories is `/all/links/`.
 
 ## The photo behind the title
 

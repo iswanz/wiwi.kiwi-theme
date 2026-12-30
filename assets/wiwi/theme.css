@@ -140,11 +140,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Lists of posts */
 .wk .button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);font-size:var(--small);line-height:24px;color:var(--ink);text-decoration:none}
-.wk .button:hover{border-color:var(--soft)}.wk .button span{color:var(--soft)}
-.wk .cat{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 16px;padding:0 var(--pad)}
-.wk .cat .button{border-color:var(--soft)}.wk .cat h1{margin:0}.wk .cat h1,.wk .sheet h1{display:flex;align-items:center;gap:16px}
+.wk .button:hover{border-color:var(--soft)}
+.wk .cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:24px 0 16px;padding:0 var(--pad)}
+.wk .cat h1{margin:0}.wk .cat h1,.wk .sheet h1{display:flex;align-items:baseline;gap:16px}.wk h1 .ic{align-self:center}
+.wk .cat>a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
 .wk h1 .ic{width:25px;height:25px}.wk h1 .ic.gaming{width:33px;height:24px}
-.wk .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+/* One bar of buttons, sharing their edges. It fills the width, and wraps on phones */
+.wk .chips{display:flex;flex-wrap:wrap;margin:0;padding:0 1px 1px 0}.wk .chips .button{flex:1 0 auto;justify-content:center;gap:6px;margin:0 -1px -1px 0;padding:0 8px;font-size:14px}.wk .chips .button:hover{background:var(--quote);border-color:var(--rule)}
 .wk .newer,.wk .pager{margin:24px 0 0;text-align:center;font-size:var(--small);line-height:24px}
 .wk .pager:empty{display:none}
 .wk .sheet h2{margin:32px 0 16px}
