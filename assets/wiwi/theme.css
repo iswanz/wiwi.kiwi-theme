@@ -106,7 +106,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .e-content>p:first-child:has(>.photo-original:first-child,>.photos-gallery:first-child,>video:first-child){margin-top:0}
 .wk .e-content>p:last-child:has(>.photo-original:last-child,>.photos-gallery:last-child,>video:last-child){margin-bottom:0}
 .wk figure{margin:0 0 24px}.wk figure .photo-original{margin:0}.wk figure img{width:100%}
-.wk figcaption{margin-top:8px;font-size:var(--small);line-height:24px;color:var(--soft)}
+.wk figcaption{margin-top:6px;font-size:13px;line-height:18px;color:var(--soft)}
 
 /* Quotes. Marks are added only where the quote has none (see content.html) */
 .wk blockquote{margin:16px 0;padding:16px 24px;background:var(--quote);border:0;font-style:italic;color:inherit}
@@ -203,7 +203,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .e-content>p:last-child,.wk .beside>div>p:last-child,.wk .body>p:last-child{margin-bottom:-6px}
 .wk .beside,.wk .film{grid-template-columns:var(--cover) minmax(0,1fr);gap:0 16px}
 .wk .album{display:block}.wk .album>a{margin-bottom:16px}.wk .album>div>p:first-child{margin-top:0}
-.wk blockquote{padding:12px 16px;margin:12px 0}
+.wk blockquote{padding:12px 16px;margin:12px 0}.wk figcaption{font-size:12px;line-height:16px}
 .wk .cat{margin:16px 0}
 .wk .more .top{margin:-2px 0 12px}.wk .tiles{gap:16px}
 .wk .rows a{grid-template-columns:18px minmax(0,1fr);gap:0 12px}
