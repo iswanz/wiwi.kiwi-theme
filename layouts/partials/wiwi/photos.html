@@ -1,12 +1,23 @@
-{{- /* Every photo in every post, by month. Each one goes to its post. Call with (dict "page" . "title" "Photos") */ -}}
+{{- /*
+  The Photos page, with every photo in every post, by month. With a year, such as
+  on /2026/, it is a gallery of that year's pictures instead.
+  Call with (dict "page" . "title" "Photos" "year" "2026")
+*/ -}}
+{{- $years := partialCached "wiwi/years.html" .page -}}
 <article class="post sheet">
-<h1><i class="ic pictures"></i>{{ .title }}</h1>
+<div class="top"><h1><i class="ic pictures"></i>{{ .title }}</h1>
+{{- with $years }}<nav class="years" aria-label="Pictures by year">{{ range . }}<a href="{{ .page.RelPermalink }}"{{ if eq .year $.year }} aria-current="page"{{ end }}>{{ .year }}</a>{{ end }}</nav>{{ end -}}
+</div>
+{{- if .year }}
+{{- range where $years "year" .year }}
+{{ partial "wiwi/wall.html" (dict "posts" .posts "gallery" true) }}
+{{- else }}
+<p>No pictures yet.</p>
+{{- end }}
+{{- else }}
 {{- range (where (where .page.Site.Pages "Type" "post") ".Params.photos" "!=" nil).GroupByDate "January 2006" }}
 <h2>{{ .Key }}</h2>
-<div class="wall">
-{{- range $post := .Pages.ByDate.Reverse }}{{ range .Params.photos }}
-<a href="{{ $post.RelPermalink }}"><img loading="lazy" src="{{ partial "wiwi/small.html" (dict "src" . "width" 450) }}" alt="{{ partial "wiwi/words.html" $post | truncate 80 }}"></a>
-{{- end }}{{ end }}
-</div>
+{{ partial "wiwi/wall.html" (dict "posts" .Pages.ByDate.Reverse) }}
+{{- end }}
 {{- end }}
 </article>

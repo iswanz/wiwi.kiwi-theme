@@ -1,0 +1,14 @@
+{{- /*
+  Where a link came from. If a post has a line that is only "via" and a link, this
+  returns that .link, to show beside the date, and the .rest of the post without it.
+  A bare address is shortened to the name of the site. Call with the post's HTML
+*/ -}}
+{{- $link := "" -}}
+{{- $rest := . -}}
+{{- $lines := findRE `(?i)(?:<p>|<br\s*/?>|\n)\s*via:?\s+<a\s[^>]*>[^<]+</a>\.?\s*</p>` . -}}
+{{- if eq (len $lines) 1 -}}
+  {{- $line := index $lines 0 -}}
+  {{- $link = index (findRE `<a\s.*</a>` $line) 0 | replaceRE `>\s*https?://(?:www\.)?([^/<]+)[^<]*<` `>$1<` -}}
+  {{- $rest = replace . $line (cond (hasPrefix $line "<p>") "" "</p>") -}}
+{{- end -}}
+{{- return (dict "link" $link "rest" $rest) -}}

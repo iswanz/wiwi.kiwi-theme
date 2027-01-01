@@ -6,6 +6,9 @@
 {{- $html := .html -}}
 {{- $kind := .kind | default "" -}}
 
+{{- /* A post's "via" goes beside its date (see when.html) */ -}}
+{{- if $kind -}}{{- $html = (partial "wiwi/via.html" $html).rest -}}{{- end -}}
+
 {{- /* Photos saved without a leading address only worked on the home page */ -}}
 {{- $html = replace $html `src="uploads/` (printf `src="%suploads/` .page.Site.BaseURL) -}}
 

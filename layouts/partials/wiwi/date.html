@@ -1,0 +1,2 @@
+{{- /* A post's date in words: "Saturday 26 December", and the year as well once that year is over */ -}}
+{{- return .Date.Format (cond (lt .Date.Year now.Year) "Monday 2 January 2006" "Monday 2 January") -}}

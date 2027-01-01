@@ -1,4 +1,4 @@
-{{- /* The icon and date above a post. Call with (dict "page" . "kind" "books") */ -}}
+{{- /* The icon and date above a post, and where its link came from if it says (see via.html). Call with (dict "page" . "kind" "books") */ -}}
 {{- $all := .page.Site.GetPage (printf "/all/%s" .kind) -}}
 <div class="when">
 {{- if $all -}}
@@ -6,4 +6,6 @@
 {{- else -}}
 <span class="type"><i class="ic {{ .kind }}"></i></span>
 {{- end -}}
-<a class="date u-url" href="{{ .page.Permalink }}"><time class="dt-published" datetime="{{ .page.Date.Format "2006-01-02T15:04:05Z07:00" }}"><b>{{ .page.Date.Format "2 January" }}</b> {{ .page.Date.Format "2006" }}</time></a></div>
+<div class="dated"><a class="date u-url" href="{{ .page.Permalink }}"><time class="dt-published" datetime="{{ .page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "wiwi/date.html" .page | replaceRE `^\S+` "<b>$0</b>" | safeHTML }}</time></a>
+{{- with (partial "wiwi/via.html" .page.Content).link }}<span class="via">via {{ . | safeHTML }}</span>{{ end -}}
+</div></div>

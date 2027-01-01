@@ -1,6 +1,9 @@
-{{- /* A year, such as /2026/, or the Replies page */ -}}
-{{- $pager := .Paginate .RegularPagesRecursive.ByDate.Reverse (partial "wiwi/per-page.html" .) -}}
+{{- /* A year, such as /2026/, is a gallery of its pictures. Anything else, such as the Replies page, is a list */ -}}
 {{- partial "wiwi/top.html" . -}}
+{{ if findRE `^\d{4}$` .Section }}{{ partial "wiwi/photos.html" (dict "page" . "title" .Section "year" .Section) }}
+{{- else }}
+{{- $pager := .Paginate .RegularPagesRecursive.ByDate.Reverse (partial "wiwi/per-page.html" .) }}
 {{ partial "wiwi/title.html" (dict "title" .Title "icon" "page") }}
 {{ partial "wiwi/list.html" (dict "page" . "pager" $pager) }}
+{{- end }}
 {{- partial "wiwi/bottom.html" . -}}

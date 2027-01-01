@@ -80,11 +80,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Posts */
 .wk .post{margin:var(--gap) 0 0;padding:var(--pad);background:var(--paper)}
-.wk .when{display:flex;align-items:center;gap:8px;height:16px;margin:0 0 24px;font-size:var(--small);line-height:16px}
-.wk .type{position:relative;display:block;width:24px;height:18px;line-height:0}
+.wk .when{display:flex;gap:8px;margin:0 0 24px;font-size:var(--small);line-height:16px}
+.wk .type{position:relative;display:block;flex:none;width:24px;height:18px;margin:-1px 0;line-height:0}
 .wk a.type::after{content:"";position:absolute;inset:-13px -6px -13px -14px}
 .wk a.type:hover .ic{background:var(--ink);filter:none}
 .wk .date{color:var(--soft);text-decoration:none}.wk .date b{color:var(--ink)}
+/* Where a link came from: after the date, or under it if there is no room, when the dot is cut off */
+.wk .dated{display:flex;flex-wrap:wrap;gap:8px 24px;min-width:0;clip-path:inset(-8px -8px -8px -4px)}
+.wk .via{position:relative;color:var(--soft)}.wk .via::before{content:"·";position:absolute;left:-16px;width:8px;text-align:center}.wk .via a{font-weight:700}
 .wk .post h1,.wk .post h2,.wk .post h3,.wk .post h4,.wk .cat h1{font-family:inherit;font-weight:700;letter-spacing:-.01em;color:inherit;text-wrap:balance}
 .wk .post h1,.wk .cat h1{font-size:31px;line-height:40px;margin:0 0 24px}
 .wk .post h2{font-size:25px;line-height:32px;margin:0 0 16px}
@@ -141,9 +144,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Lists of posts */
 .wk .button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);font-size:var(--small);line-height:24px;color:var(--ink);text-decoration:none}
 .wk .button:hover{border-color:var(--soft)}.wk .button span{color:var(--soft)}
-.wk .cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:24px 0 16px;padding:0 var(--pad)}
+.wk .cat,.wk .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.wk .cat{margin:24px 0 16px;padding:0 var(--pad)}
 .wk .cat h1{margin:0}.wk .cat h1,.wk .sheet h1{display:flex;align-items:baseline;gap:16px}.wk h1 .ic{align-self:center}
-.wk .cat>a,.wk .more .top a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
+.wk .cat>a,.wk .top a{margin:-10px 0;padding:10px 0;font-weight:700;font-size:var(--small);line-height:24px;white-space:nowrap}
 .wk h1 .ic{width:25px;height:25px}.wk h1 .ic.gaming{width:33px;height:24px}
 /* Six buttons across, evenly spread from edge to edge */
 .wk .chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 8px}.wk .chips .button{padding:0 12px}.wk .others{justify-content:flex-start}
@@ -158,13 +162,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .rows .on{color:var(--soft)}.wk .rows .what{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk .rows a:hover .what{text-decoration:underline}
 /* More of the same type, under a post on its own page */
-.wk .more .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:-8px 0 16px}
+.wk .more .top{margin:-8px 0 16px}
 .wk .more .top h2{font-size:var(--size);line-height:var(--line);margin:0}.wk .more .rows{margin-bottom:-8px}
 .wk .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 .wk .tiles a{position:relative;display:block;aspect-ratio:1;background:var(--quote)}.wk .tiles:is(.books,.movies) a{aspect-ratio:2/3}
 .wk .tiles img{width:100%;height:100%;object-fit:cover}
 .wk .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .wk .wall a{display:block;aspect-ratio:3/4;background:var(--quote)}.wk .wall img{width:100%;height:100%;object-fit:cover}
+/* A year of pictures: smaller, to take in at a glance */
+.wk .wall.many{grid-template-columns:repeat(6,minmax(0,1fr))}.wk .wall.many a{margin:0}
+.wk .sheet .top{flex-wrap:wrap;gap:0 16px}.wk .sheet .top:has(+h2)>*{margin-bottom:0}.wk .years{display:flex;flex-wrap:wrap;gap:0 16px;margin-bottom:16px}.wk .years [aria-current]{color:var(--soft);text-decoration:none}
 .wk .find{display:block;margin:0 0 16px}
 .wk .find input{width:100%;height:56px;margin:0;padding:0 16px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}.wk .find input:focus-visible{outline-offset:-2px}
 .wk .found{min-height:24px;margin:0 0 8px;font-size:var(--small);line-height:24px;color:var(--soft)}
@@ -205,7 +212,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    A quote's gap is a clear border, because a margin is lost when the quote is moved down past the cover.
    At 78px by 117px, the cover usually ends 16px above the next line, to match the gap on its right. */
 @media (max-width:480px){
-.wk .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wk .tiles a:nth-child(n+5){display:none}
+.wk .tiles,.wk .wall.many{grid-template-columns:repeat(4,minmax(0,1fr))}.wk .tiles a:nth-child(n+5){display:none}
 .wk :is(.book,.film){display:flow-root}
 .wk :is(.book,.film)>:first-child{float:left;width:78px;margin:0 16px 0 0}
 .wk :is(.book,.film):has(>div>:nth-child(2))>:first-child{margin-bottom:8px}

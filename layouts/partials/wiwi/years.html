@@ -1,0 +1,13 @@
+{{- /* The years that have pictures, newest first, each with its .year, .page and .posts. Call with partialCached and any page */ -}}
+{{- $kinds := partialCached "wiwi/kinds.html" . -}}
+{{- $years := slice -}}
+{{- range $section := sort .Site.Sections "Section" "desc" -}}
+  {{- if findRE `^\d{4}$` .Section -}}
+    {{- $posts := slice -}}
+    {{- range where .RegularPagesRecursive.ByDate.Reverse ".Params.photos" "!=" nil -}}
+      {{- if eq (index $kinds .Permalink) "pictures" -}}{{- $posts = $posts | append . -}}{{- end -}}
+    {{- end -}}
+    {{- with $posts -}}{{- $years = $years | append (dict "year" $section.Section "page" $section "posts" .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $years -}}
