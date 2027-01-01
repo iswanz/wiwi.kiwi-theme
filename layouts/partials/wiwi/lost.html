@@ -1,68 +1,38 @@
 {{- /*
-  The 404 page, which people see at a wrong address. Its words come from the page
-  called "404" in Micro.blog, and its heading photo is the first picture on About.
-
-  Micro.blog blocks scripts and web fonts there. So this takes the finished page,
-  leaves out the scripts, and draws every word as shapes, from letters.json. Each
-  letter is described once, at the end of the page. A word with a character that
-  isn't in letters.json stays as ordinary text. Screen readers get the plain words.
+  The page people see at a wrong address: a picture with "404 not found" on it, and
+  the words of the page called "404" in Micro.blog as its caption. Micro.blog blocks
+  scripts and web fonts here, so it stands on its own. The caption matches the ones
+  in theme.css.
 */ -}}
-
-{{- /* The heading and a plain line straight after it are big. A link by itself at the end is bold */ -}}
-{{- $words := partial "wiwi/content.html" (dict "page" . "html" .Content) -}}
-{{- range findRE `(?s)<h1[^>]*>.*?</h1>(?:\s*<p>[^<]*</p>)?` $words 1 -}}
-  {{- $words = replace $words . (. | replaceRE `<(h1|p)[^>]*>` `<$1 class="big">`) -}}
-{{- end -}}
-{{- $words = $words | replaceRE `<p>(<a [^>]*>)([^<]*)(</a></p>\s*)$` `<p>$1<b>$2</b>$3` -}}
-{{- $html := print (partial "wiwi/top.html" .) `<article class="post lost"><div class="body">` $words `</div></article>` (partial "wiwi/bottom.html" .) -}}
-{{- $html = $html | replaceRE `(?s)<script.*?</script>|<noscript.*?</noscript>|<!--.*?-->|<link rel="preload"[^>]*>` "" -}}
-
-{{- /* The heading photo and its colour, which theme.js would add */ -}}
-{{- range where .Site.RegularPages "RelPermalink" "/about/" -}}
-  {{- $about := .RelPermalink -}}
-  {{- range findRE `<img[^>]*>` .Content 1 -}}
-    {{- $photo := replaceRE `^.*?src="(?:https://micro\.blog/photos/[0-9]+x/)?([^"]*)".*$` "$1" . | absURL -}}
-    {{- $html = replaceRE `<html ` (printf `<html class="lit" style="--px:url(https://cdn.micro.blog/photos/1x/%s)" ` $photo) $html -}}
-    {{- $html = replaceRE `<a class="see"[^>]*>` (printf `<img class="shot in" src="https://cdn.micro.blog/photos/1024x/%s" alt="" style="object-position:50%% 20%%"><a class="see" href="%s" title="See the page this photo came from" aria-label="See the page this photo came from">` $photo $about) $html -}}
-  {{- end -}}
-{{- end -}}
-
-{{- /* The year in the small print, which a script in the Custom Footer box would update */ -}}
-{{- $html = replaceRE `((?:©|&copy;)\s*(?:<[^>]*>)?)20[0-9]{2}` (printf `${1}%d` now.Year) $html -}}
-
-{{- /* Draw the words. Each match is a tag and the text after it, up to the next tag */ -}}
-{{- $fonts := resources.Get "wiwi/letters.json" | transform.Unmarshal -}}
-{{- $used := dict -}}
-{{- $body := index (last 1 (split $html "<body")) 0 -}}
-{{- $head := strings.TrimSuffix $body $html -}}
-{{- range findRE `<[^>]*>[^<]*[^<\s][^<]*` $body | uniq -}}
-  {{- $tag := index (findRE `^<[^>]*>` . 1) 0 -}}
-  {{- $text := strings.TrimPrefix $tag . -}}
-  {{- $plain := trim $text " \n\t\r" -}}
-  {{- $font := "aile" -}}
-  {{- if findRE `class="big"|rel="home"` $tag -}}{{- $font = "cigar" -}}{{- else if findRE `^<(?:b|strong)\b` $tag -}}{{- $font = "bold" -}}{{- end -}}
-  {{- $letters := index $fonts $font -}}
-  {{- $space := index $letters " " | default (slice 0) -}}
-  {{- $drawn := "" -}}
-  {{- $list := split ($plain | htmlUnescape | replaceRE `\s+` " ") " " -}}
-  {{- range $n, $word := $list -}}
-    {{- $shapes := "" -}}{{- $width := 0 -}}{{- $all := true -}}
-    {{- range $letter := split $word "" -}}
-      {{- with index $letters $letter -}}
-        {{- $id := printf "%s-%x" $font $letter -}}
-        {{- $used = merge $used (dict $id (index . 1)) -}}
-        {{- $shapes = printf `%s<use href="#%s" x="%v"/>` $shapes $id $width -}}
-        {{- $width = add $width (index . 0) -}}
-      {{- else -}}{{- $all = false -}}{{- end -}}
-    {{- end -}}
-    {{- if lt (add $n 1) (len $list) -}}{{- $width = add $width (index $space 0) -}}{{- end -}}
-    {{- if $all -}}{{- $word = printf `<svg viewBox="0 -787 %v 1000" style="width:%vem">%s</svg>` $width (div (float $width) 1000) $shapes -}}{{- else -}}{{- $word = printf "%s " (htmlEscape $word) -}}{{- end -}}
-    {{- $drawn = print $drawn $word -}}
-  {{- end -}}
-  {{- $new := printf `<span class="said">%s</span><span class="drawn" aria-hidden="true">%s</span>` $plain $drawn -}}
-  {{- $body = replace $body (print . "<") (print $tag (replace $text $plain $new) "<") -}}
-{{- end -}}
-{{- $shapes := "" -}}
-{{- range $id, $path := $used -}}{{- $shapes = printf `%s<path id="%s" d="%s"/>` $shapes $id $path -}}{{- end -}}
-{{- $body = replace $body "</body>" (printf `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg></body>` $shapes) -}}
-{{- print $head $body | safeHTML -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{ .Title }} | {{ .Site.Title }}</title>
+{{ with .Site.Params.author.username }}<link rel="icon" href="https://micro.blog/{{ . }}/favicon.png">{{ end }}
+<style>
+body { box-sizing: border-box; min-height: 100vh; margin: 0; padding: 24px 16px; display: grid; place-content: center; background: #000; color: #fff; font: 13px/18px system-ui, sans-serif; }
+figure { position: relative; max-width: min(600px, 133vh - 130px); margin: 0; }
+figure > img { display: block; width: 100%; height: auto; }
+figure > h1 { position: absolute; top: 0; left: 0; width: 30%; margin: 5%; }
+h1 img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 6px; }
+p { margin: 0; }
+p + p { margin-top: 6px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { body { font-size: 12px; line-height: 16px; } }
+</style>
+</head>
+<body>
+<main>
+<figure>
+<img src="/uploads/2025/img-0322.jpg" alt="" width="600" height="450">
+<h1><img src="/wiwi/404.svg" alt="404 not found" width="180" height="114"></h1>
+<figcaption>{{ .Content }}</figcaption>
+</figure>
+</main>
+</body>
+</html>
