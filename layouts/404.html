@@ -1,3 +1,0 @@
-{{- /* Hugo's own page for wrong addresses. Left out if Micro.blog has a page at the same address, as having both can stop the blog building */ -}}
-{{- $taken := false }}{{ range .Site.RegularPages }}{{ if hasPrefix .RelPermalink "/404.html" }}{{ $taken = true }}{{ end }}{{ end -}}
-{{- if not $taken }}{{ partial "wiwi/lost.html" . }}{{ end -}}

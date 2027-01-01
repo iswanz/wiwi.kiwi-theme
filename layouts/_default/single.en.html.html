@@ -1,12 +1,12 @@
-{{- /* Pages such as About and Reading. Micro.blog keeps an empty page at /archive/ and /photos/, which sometimes wins over the real one */ -}}
-{{- if hasPrefix .RelPermalink "/404" }}{{ partial "wiwi/lost.html" . }}{{ else -}}
+{{- /* Pages such as About and Reading. Micro.blog keeps an empty page at /archive/ and /photos/, which sometimes wins over the real one. The page called "404" is what people see at a wrong address: its own words, in big letters (see theme.css) */ -}}
 {{- partial "wiwi/top.html" . -}}
 {{ if and (eq .RelPermalink "/search/") (in .RawContent "archive/index.json") }}{{ partial "wiwi/search.html" . }}
 {{- else if eq .RelPermalink "/archive/" }}{{ partial "wiwi/archive.html" (dict "page" . "title" .Title) }}
 {{- else if eq .RelPermalink "/photos/" }}{{ partial "wiwi/photos.html" (dict "page" . "title" .Title) }}
 {{- else -}}
-<article class="post sheet">
-{{ with .Title }}<h1><i class="ic page"></i>{{ . }}</h1>{{ end }}
+{{ $lost := hasPrefix .RelPermalink "/404" -}}
+<article class="post sheet{{ if $lost }} lost{{ end }}">
+{{ with .Title }}{{ if not $lost }}<h1><i class="ic page"></i>{{ . }}</h1>{{ end }}{{ end }}
 {{ if templates.Exists "partials/microhook-before-page-content.html" }}{{ partial "microhook-before-page-content.html" . }}{{ end -}}
 {{ $html := .Content }}{{ if in $html "bookshelf__item" }}{{ $html = partial "wiwi/shelf.html" (dict "page" . "html" $html) }}{{ end -}}
 <div class="body">{{ partial "wiwi/content.html" (dict "page" . "html" $html) }}</div>
@@ -14,4 +14,3 @@
 </article>
 {{- end }}
 {{- partial "wiwi/bottom.html" . -}}
-{{- end -}}
