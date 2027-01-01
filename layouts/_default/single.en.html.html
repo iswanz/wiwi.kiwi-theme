@@ -1,4 +1,5 @@
 {{- /* Pages such as About and Reading. Micro.blog keeps an empty page at /archive/ and /photos/, which sometimes wins over the real one */ -}}
+{{- if hasPrefix .RelPermalink "/404" }}{{ partial "wiwi/lost.html" . }}{{ else -}}
 {{- partial "wiwi/top.html" . -}}
 {{ if and (eq .RelPermalink "/search/") (in .RawContent "archive/index.json") }}{{ partial "wiwi/search.html" . }}
 {{- else if eq .RelPermalink "/archive/" }}{{ partial "wiwi/archive.html" (dict "page" . "title" .Title) }}
@@ -13,3 +14,4 @@
 </article>
 {{- end }}
 {{- partial "wiwi/bottom.html" . -}}
+{{- end -}}
