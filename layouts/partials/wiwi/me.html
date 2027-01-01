@@ -1,0 +1,8 @@
+{{- /*
+  Tells search engines that the About page is about you, and which Bluesky
+  account is yours. Your name is the one in your Micro.blog account.
+  See https://developers.google.com/search/docs/appearance/structured-data/profile-page
+*/ -}}
+{{- $me := dict "@type" "Person" "name" .Site.Author.name "url" .Site.BaseURL -}}
+{{- with partial "wiwi/bluesky.html" . }}{{ $me = merge $me (dict "sameAs" (slice .)) }}{{ end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $me | jsonify | safeJS }}</script>

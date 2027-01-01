@@ -9,9 +9,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 {{- $title := $name | default .Title | default .Site.Title }}
+{{- $me := .Site.Author.name }}{{ $isAbout := and $me (eq .RelPermalink "/about/") }}
 {{- $about := .Summary | plainify | htmlUnescape }}
 {{- if .IsHome }}{{ $title = $name | default .Site.Title }}{{ $about = .Site.Params.itunes_description | default "" | plainify | htmlUnescape }}{{ end }}
-<title>{{ if $name }}{{ $name }} | {{ .Site.Title }}{{ else if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ with trim $about " \n" }}{{ delimit (first 5 (split . " ")) " " }} …{{ else }}{{ $page.Date.Format "2 January 2006" }}{{ end }} | {{ .Site.Title }}{{ end }}</title>
+<title>{{ if $name }}{{ $name }} | {{ .Site.Title }}{{ else if .IsHome }}{{ .Site.Title }}{{ with $me }} - {{ . }}{{ end }}{{ else if $isAbout }}About {{ $me }} | {{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ with trim $about " \n" }}{{ delimit (first 5 (split . " ")) " " }} …{{ else }}{{ $page.Date.Format "2 January 2006" }}{{ end }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $about }}">
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="{{ $title }}">
@@ -28,6 +29,8 @@
 {{- with .Site.Params.fediverse_creator }}
 <meta name="fediverse:creator" content="{{ . }}">{{ end }}
 <link rel="canonical" href="{{ $link | default .Permalink }}">
+{{- if $isAbout }}
+{{ partial "wiwi/me.html" . }}{{- end }}
 <link rel="alternate" type="application/rss+xml" href="{{ "feed.xml" | absURL }}" title="{{ .Site.Title }}">
 <link rel="preload" as="font" type="font/woff2" href="/wiwi/iosevka-aile.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/wiwi/cigar.woff2" crossorigin>
@@ -59,9 +62,8 @@
 {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>
 {{ end -}}
 <div class="small">
-{{- $bluesky := .Site.Params.wiwi_bluesky | default .Site.Params.social_bluesky | default "https://bsky.app/profile/iswanz.wiwi.kiwi" }}
-{{- if ne $bluesky "none" }}
-<a class="bluesky u-url" rel="me noopener" href="{{ $bluesky }}"><img src="/wiwi/bluesky.svg" alt="" width="20" height="18" loading="lazy">I’m on Bluesky!</a>
+{{- with partial "wiwi/bluesky.html" . }}
+<a class="bluesky u-url" rel="me noopener" href="{{ . }}"><img src="/wiwi/bluesky.svg" alt="" width="20" height="18" loading="lazy">I’m on Bluesky!</a>
 {{- end }}
 {{ range slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
 {{ $label := index . 1 }}{{ with index $page.Site.Params (printf "social_%s" (index . 0)) }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}
