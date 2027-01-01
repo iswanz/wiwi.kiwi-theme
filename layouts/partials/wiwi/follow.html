@@ -1,13 +1,12 @@
 {{- /*
   Where people can follow you, for the menu and for search engines. Each address
-  comes from the plug-in's settings, where "none" leaves one out. Until there is an
-  address, Mastodon and Pixelfed go to your follow page on Micro.blog, where people
-  type in their own username. The logos are in static/wiwi/. Call with a page
+  can be changed in the plug-in's settings, where "none" leaves one out. Mastodon goes
+  to your follow page on Micro.blog, where people type in their own username. The logos are in static/wiwi/. Call with a page
 */ -}}
 {{- $params := .Site.Params -}}
 {{- $page := "" }}{{ with $params.author }}{{ with .username }}{{ $page = printf "https://micro.blog/%s?remote_follow=1" . }}{{ end }}{{ end -}}
 {{- $list := slice -}}
-{{- range slice (slice "Bluesky" "https://bsky.app/profile/iswanz.wiwi.kiwi") (slice "Mastodon" $page) (slice "Pixelfed" $page) -}}
+{{- range slice (slice "Bluesky" "https://bsky.app/profile/iswanz.wiwi.kiwi") (slice "Mastodon" $page) (slice "Pixelfed" "https://pixelfed.social/iswanz") -}}
   {{- $name := index . 0 }}{{ $id := lower $name -}}
   {{- $address := index $params (print "wiwi_" $id) | default (index $params (print "social_" $id)) | default (index . 1) -}}
   {{- if and $address (ne $address "none") -}}

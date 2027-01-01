@@ -57,7 +57,7 @@ If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Myth
 ## Changing things
 
 - **Tagline, follow links and posts per page:** in this plug-in's settings. Posts per page is how many arrive at a time as you scroll.
-- **Follow me on:** the Bluesky, Mastodon and Pixelfed links in the menu. Until you give Mastodon or Pixelfed an address, they go to your follow page on Micro.blog, where people type in their own username. Type `none` to leave one out.
+- **Follow me on:** the Bluesky, Mastodon and Pixelfed links in the menu. Mastodon goes to your follow page on Micro.blog, where people type in their own username. To change an address, use this plug-in's settings. Type `none` to leave one out.
 - **Menu button:** its lines are the heading font's own dash. They dip like typewriter keys two seconds after a page opens, then every 20 seconds, until the visitor opens the menu. Then they keep still for the rest of that visit, in every tab. A visit ends after an hour away, as it does for the heading photo. They keep still for anyone who has asked their device for less motion.
 - **Small print in the menu:** the Custom Footer box in Micro.blog, as before. An email link there gets its own line, with an envelope. "Follow me on" is added by the theme.
 - **More books, more pictures and so on:** a post on its own page has more of the same type underneath, older ones first, with a link to all of them. Four pictures on a phone, six on a bigger screen. Stories, and any type with fewer than four pictures to show, get a short list of titles. More books only has books you have reviewed, once each, with the same small page icon as the Reading page.

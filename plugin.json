@@ -1,5 +1,5 @@
 {
-  "version": "1.15",
+  "version": "1.15.1",
   "title": "wiwi.kiwi theme",
   "description": "The design of wiwi.kiwi: a random photo behind the title, posts on panels, a page for each type of post, and older posts that load as you scroll.",
   "fields": [
@@ -23,7 +23,7 @@
     },
     {
       "field": "params.wiwi_pixelfed",
-      "label": "Pixelfed link in the menu (empty for your Micro.blog follow page, none for no link)",
+      "label": "Pixelfed link in the menu (type none for no link)",
       "type": "string",
       "placeholder": "https://pixelfed.social/iswanz"
     },
