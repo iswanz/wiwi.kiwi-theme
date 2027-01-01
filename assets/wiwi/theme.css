@@ -72,11 +72,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .panel{position:absolute;top:calc(100% - 8px);right:var(--pad);width:320px;max-width:calc(100vw - 32px);padding:8px 0 0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);box-shadow:0 8px 24px rgba(16,24,36,.16)}
 .wk .panel>a{display:block;padding:8px 24px;font-size:18px;line-height:24px;color:var(--ink);text-decoration:none}
 .wk .panel>a:hover{background:var(--quote)}
-/* Small print: Bluesky and email on their own lines, each with an icon. The rest shares one line underneath */
+/* Small print: where to follow, then an email link if there is one, each with an icon. The rest shares one line underneath */
 .wk .small{margin-top:8px;padding:20px 24px;border-top:1px solid var(--rule);font-size:12px;line-height:20px;color:var(--soft)}
 .wk .small>div{margin:0;font-size:inherit;color:inherit}.wk .small>div a{color:inherit}.wk .small>.u-url{margin-right:12px;font-size:14px}
-.wk .small .bluesky,.wk .wk-footer__item:has([href^="mailto:"]){position:relative;display:block;width:100%;margin:0 0 16px;padding-left:32px;font-size:14px;color:var(--ink)}
-.wk .small .bluesky img,.wk .wk-footer__item:has([href^="mailto:"])::before{position:absolute;left:0;top:1px;width:20px;height:18px}
+.wk .small .follow{margin-bottom:20px;font-size:14px}.wk .follow p{margin:0 0 12px}
+.wk .small .follow a{display:flex;align-items:center;gap:12px;padding:6px 0;color:var(--ink);text-decoration:none}.wk .small .follow a:hover{text-decoration:underline}.wk .follow img{object-fit:contain}
+.wk .wk-footer__item:has([href^="mailto:"]){position:relative;display:block;width:100%;margin:0 0 16px;padding-left:32px;font-size:14px;color:var(--ink)}
+.wk .wk-footer__item:has([href^="mailto:"])::before{position:absolute;left:0;top:1px;width:20px;height:18px}
 .wk .wk-footer__inner{display:flex;flex-wrap:wrap;gap:0 6px}
 .wk .wk-footer__item:has([href^="mailto:"]){order:-1}.wk .wk-footer__sep:has(+.wk-footer__item [href^="mailto:"]){display:none}
 .wk .wk-footer__item:has([href^="mailto:"])::before{content:"";background:var(--tone);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z'/%3E%3C/svg%3E")}

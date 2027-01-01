@@ -1,3 +1,0 @@
-{{- /* Your Bluesky address, for the menu and for search engines. Empty if the plug-in's setting is "none". */ -}}
-{{- $address := .Site.Params.wiwi_bluesky | default .Site.Params.social_bluesky | default "https://bsky.app/profile/iswanz.wiwi.kiwi" -}}
-{{- return cond (eq $address "none") "" $address -}}

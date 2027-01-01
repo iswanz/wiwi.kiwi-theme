@@ -1,8 +1,9 @@
 {{- /*
-  Tells search engines that the About page is about you, and which Bluesky
-  account is yours. Your name is the one in your Micro.blog account.
+  Tells search engines that the About page is about you, and which accounts are
+  yours. Your name is the one in your Micro.blog account.
   See https://developers.google.com/search/docs/appearance/structured-data/profile-page
 */ -}}
 {{- $me := dict "@type" "Person" "name" .Site.Author.name "url" .Site.BaseURL -}}
-{{- with partial "wiwi/bluesky.html" . }}{{ $me = merge $me (dict "sameAs" (slice .)) }}{{ end -}}
+{{- $mine := slice }}{{ range partial "wiwi/follow.html" . }}{{ if .profile }}{{ $mine = $mine | append .address }}{{ end }}{{ end -}}
+{{- with $mine }}{{ $me = merge $me (dict "sameAs" .) }}{{ end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $me | jsonify | safeJS }}</script>

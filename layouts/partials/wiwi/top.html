@@ -66,10 +66,13 @@
 {{ range .Site.Menus.main }}{{ if not (hasPrefix .URL "/404") }}<a href="{{ .URL }}">{{ .Name }}</a>
 {{ end }}{{ end -}}
 <div class="small">
-{{- with partial "wiwi/bluesky.html" . }}
-<a class="bluesky u-url" rel="me noopener" href="{{ . }}"><img src="/wiwi/bluesky.svg" alt="" width="20" height="18" loading="lazy">I’m on Bluesky!</a>
+{{- with partial "wiwi/follow.html" . }}
+<div class="follow">
+<p>Follow me on:</p>
+{{ range . }}<a class="u-url" rel="me noopener" href="{{ .address }}"><img src="{{ .icon }}" alt="" width="20" height="18" loading="lazy">{{ .name }}</a>
+{{ end }}</div>
 {{- end }}
-{{ range slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
+{{ range slice (slice "microblog" "Micro.blog") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
 {{ $label := index . 1 }}{{ with index $page.Site.Params (printf "social_%s" (index . 0)) }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}
 {{- end }}
 {{- /* The words come from the Custom Footer box in Micro.blog. Its scripts go at the end of the page, in bottom.html. Here it isn't a footer any more, so it becomes a plain div. */ -}}
