@@ -106,7 +106,10 @@ const playVideos = (() => {
     const file = video.getAttribute('src') || video.querySelector('source')?.getAttribute('src');
     player ||= new Promise((done, failed) => {
       const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+      // This exact version only: the browser refuses a file that doesn't match its fingerprint
+      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js';
+      script.integrity = 'sha384-OYXwUsBNRex9vwWB4Qxhv5BJQXmysScivKT6Q/AC3xiCOcczxtUcVMrTZ4DbM7M2';
+      script.crossOrigin = 'anonymous';
       script.onload = done;
       script.onerror = failed;
       document.head.append(script);
@@ -211,7 +214,8 @@ playVideos(document);
 
 // 6. Walls of photos: load them six at a time, a screen before they are needed.
 // Micro.blog makes each small copy when it is first asked for. Asked for 70 at
-// once, it makes most of them wait ten seconds or more.
+// once, it makes most of them wait ten seconds or more. Until then, and without
+// this script, each one is a link with the photo's description.
 (() => {
   const queue = [];
   let loading = 0;
@@ -226,7 +230,7 @@ playVideos(document);
         done();
       };
       loading++;
-      photo.src = photo.dataset.src;
+      photo.src = photo.parentElement.dataset.small;
     }
   };
   const near = new IntersectionObserver((seen) => {
@@ -236,5 +240,10 @@ playVideos(document);
     });
     next();
   }, { rootMargin: '100% 0px' });
-  document.querySelectorAll('.wall img').forEach((photo) => near.observe(photo));
+  document.querySelectorAll('.wall a').forEach((link) => {
+    const photo = new Image();
+    photo.alt = link.textContent;
+    link.replaceChildren(photo);
+    near.observe(photo);
+  });
 })();

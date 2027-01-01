@@ -1,0 +1,16 @@
+{{- /*
+  A page in a sentence or two, for search engines and shared links. It is the
+  page's own opening words, without its headings and captions. The home page uses
+  the ones on About, unless Micro.blog has a description for the blog. The search
+  page has no words of its own.
+*/ -}}
+{{- $words := .Summary | plainify -}}
+{{- if .IsHome -}}
+  {{- $words = .Site.Params.itunes_description | default "" | plainify -}}
+  {{- if not $words -}}{{- range where .Site.RegularPages "RelPermalink" "/about/" -}}{{- $words = partial "wiwi/about.html" . -}}{{- end -}}{{- end -}}
+{{- else if in .RawContent "archive/index.json" -}}
+  {{- $words = "" -}}
+{{- else if and .IsPage (ne .Type "post") -}}
+  {{- $words = .Content | replaceRE `(?s)<(?:figure|h[1-6]|script|style)\b.*?</(?:figure|h[1-6]|script|style)>` " " | plainify | htmlUnescape | truncate 300 -}}
+{{- end -}}
+{{- return ($words | htmlUnescape | replaceRE `\s+` " " | replaceRE `^ | $` "") -}}

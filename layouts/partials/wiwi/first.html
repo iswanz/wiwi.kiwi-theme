@@ -1,0 +1,6 @@
+{{- /* The first picture in a page's first post is the one people wait for, so it is asked for at once, ahead of the rest. Call with the finished HTML */ -}}
+{{- $html := . -}}
+{{- range findRE `(?s)^.*?<img loading="lazy"` $html 1 -}}
+  {{- $html = print (replaceRE `loading="lazy"$` `fetchpriority="high"` .) (strings.TrimPrefix . $html) -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

@@ -9,6 +9,9 @@
 @font-face{font-family:"Aile";font-weight:400;font-display:swap;unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B,U+2190-2193;src:url(iosevka-aile-more.woff2) format("woff2")}
 @font-face{font-family:"Aile";font-weight:400;font-style:italic;font-display:swap;unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B,U+2190-2193;src:url(iosevka-aile-italic-more.woff2) format("woff2")}
 @font-face{font-family:"Aile";font-weight:700;font-display:swap;unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B,U+2190-2193;src:url(iosevka-aile-bold-more.woff2) format("woff2")}
+/* Stands in until Aile arrives: a font people already have, scaled to the same width, so that lines don't break in new places */
+@font-face{font-family:"Near";font-weight:400;src:local("Arial"),local("Roboto");size-adjust:117.4%}
+@font-face{font-family:"Near";font-weight:700;src:local("Arial Bold"),local("Roboto Bold");size-adjust:109.1%}
 @font-face{font-family:"Cigar";font-display:swap;src:url(cigar.woff2) format("woff2")}
 
 :root{--width:808px;--size:20px;--line:32px;--gap:8px;--pad:32px;--small:16px;--cover:calc((min(100vw - 48px,var(--width)) - 184px) / 6);
@@ -17,10 +20,10 @@
 
 *,::before,::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.wk{margin:0;background:var(--behind);color:var(--ink);font:400 var(--size)/var(--line) Aile,"Iosevka Aile","Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
+.wk{margin:0;background:var(--behind);color:var(--ink);font:400 var(--size)/var(--line) Aile,"Iosevka Aile",Near,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:break-word}
 .wk .site{max-width:calc(var(--width) + 48px);margin:0 auto;padding:var(--gap) 24px 24px}
 .wk p{margin:0 0 16px}.wk a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}.wk a:hover{color:var(--ink)}
-.wk img,.wk video{display:block;max-width:100%;height:auto}.wk audio{max-width:100%}.wk iframe{display:block;max-width:100%;border:0}
+.wk img,.wk video{display:block;max-width:100%;height:auto}.wk audio{max-width:100%}.wk iframe{display:block;max-width:100%;border:0}.wk iframe:not([width]){width:100%}
 .wk :focus-visible{outline:2px solid #6f8bb5;outline-offset:3px}
 .wk hr{border:0;border-top:1px solid var(--rule);margin:32px 0;opacity:1}
 .wk b,.wk strong{font-weight:700}.wk li{margin:0 0 8px}.wk pre{overflow-x:auto;padding:16px 24px;background:var(--quote);font-size:var(--small);line-height:24px}
@@ -71,7 +74,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .panel>a:hover{background:var(--quote)}
 /* Small print: Bluesky and email on their own lines, each with an icon. The rest shares one line underneath */
 .wk .small{margin-top:8px;padding:20px 24px;border-top:1px solid var(--rule);font-size:12px;line-height:20px;color:var(--soft)}
-.wk .small footer{margin:0;font-size:inherit;color:inherit}.wk .small footer a{color:inherit}.wk .small>.u-url{margin-right:12px;font-size:14px}
+.wk .small>div{margin:0;font-size:inherit;color:inherit}.wk .small>div a{color:inherit}.wk .small>.u-url{margin-right:12px;font-size:14px}
 .wk .small .bluesky,.wk .wk-footer__item:has([href^="mailto:"]){position:relative;display:block;width:100%;margin:0 0 16px;padding-left:32px;font-size:14px;color:var(--ink)}
 .wk .small .bluesky img,.wk .wk-footer__item:has([href^="mailto:"])::before{position:absolute;left:0;top:1px;width:20px;height:18px}
 .wk .wk-footer__inner{display:flex;flex-wrap:wrap;gap:0 6px}
@@ -84,7 +87,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .type{position:relative;display:block;flex:none;width:24px;height:18px;margin:-1px 0;line-height:0}
 .wk a.type::after{content:"";position:absolute;inset:-13px -6px -13px -14px}
 .wk a.type:hover .ic{background:var(--ink);filter:none}
-.wk .date{color:var(--soft);text-decoration:none}.wk .date b{color:var(--ink)}
+.wk .when .day{margin:0;font:inherit;letter-spacing:0}.wk .date{text-decoration:none}.wk .when .date:not(:hover){color:var(--soft)}.wk .date b{color:var(--ink)}
 /* Where a link came from: after the date, or under it if there is no room, when the dot is cut off */
 .wk .dated{display:flex;flex-wrap:wrap;gap:8px 24px;min-width:0;clip-path:inset(-8px -8px -8px -4px)}
 .wk .via{position:relative;color:var(--soft)}.wk .via::before{content:"·";position:absolute;left:-16px;width:8px;text-align:center}.wk .via a{font-weight:700}
@@ -120,7 +123,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .album{grid-template-columns:calc(var(--cover) * 3 + 48px) minmax(0,1fr)}
 .wk .beside>a,.wk .beside>img{display:block;margin:0}.wk .beside img{width:100%}
 .wk .beside blockquote:last-child{margin-bottom:0}.wk .beside+*{margin-top:24px}
-.wk .e-content>iframe,.wk #apple-music-embed{margin:0 0 16px}
+.wk .e-content>iframe{margin:0 0 16px}
+/* The usual shape of a cover, or a photo without a size, to keep its place until it arrives */
+.wk .photo-original img:not([width]){aspect-ratio:auto 4/3}
+.wk :is(.book,.film) img{aspect-ratio:auto 2/3}.wk .album img{aspect-ratio:auto 1}
 
 /* Galleries: a tall first photo has three beside it; a wide one goes across the top */
 .wk .photos-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 16px}
@@ -170,7 +176,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .wk .wall a{display:block;aspect-ratio:3/4;background:var(--quote)}.wk .wall img{width:100%;height:100%;object-fit:cover}
 /* A plain square until the photo is asked for (see theme.js). Without scripts, its description shows instead */
-.wk .wall img:not([src]){opacity:0}@media (scripting:none){.wk .wall img:not([src]){opacity:1}}
+.wk .wall a{overflow:hidden;color:transparent;font-size:12px;line-height:16px}.wk .wall img:not([src]){opacity:0}@media (scripting:none){.wk .wall a{padding:8px;color:var(--link)}}
 /* A year of pictures: smaller, to take in at a glance */
 .wk .wall.many{grid-template-columns:repeat(6,minmax(0,1fr))}.wk .wall.many a{margin:0}
 .wk .sheet .top{flex-wrap:wrap;gap:0 16px}.wk .sheet .top:has(+h2)>*{margin-bottom:0}.wk .years{display:flex;flex-wrap:wrap;gap:0 16px;margin-bottom:16px}.wk .years [aria-current]{color:var(--soft);text-decoration:none}

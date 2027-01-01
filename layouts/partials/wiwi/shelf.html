@@ -1,10 +1,11 @@
 {{- /*
   On the Reading page's finished shelf, a cover goes to the blog's own post about
   that book: its newest review (see review.html). It gets a small page icon.
-  A cover without one still goes to Micro.blog.
+  A cover without one still goes to Micro.blog. Every cover on the page also gets
+  its book's name, for anyone who can't see it.
   Call with (dict "page" . "html" .Content)
 */ -}}
-{{- $html := .html -}}
+{{- $html := replaceRE `(title="([^"]*)">\s*<a [^>]*>\s*<img class="bookshelf__cover" src="[^"]*")(\s*/?>)` `$1 alt="$2"$3` .html -}}
 {{- range findRE `(?s)^.*<h[1-6][^>]*id="finished` $html 1 -}}
   {{- $before := . -}}
   {{- $shelf := strings.TrimPrefix $before $html -}}

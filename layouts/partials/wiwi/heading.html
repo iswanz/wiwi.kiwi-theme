@@ -2,7 +2,8 @@
   The photos to choose the heading from, as a list for theme.js:
   [photo, post, 1 if landscape]. These are the ones uploaded with Sunlit, which
   names files with 32 letters and numbers and gives them a size of 450x600 or
-  600x450. New uploads join by themselves.
+  600x450. New uploads join by themselves. Writes them to a file and returns its
+  address. Call with partialCached and any page
 */ -}}
 {{- $base := printf "%suploads/" .Site.BaseURL -}}
 {{- $list := slice -}}
@@ -15,4 +16,4 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-[{{ delimit $list "," | safeHTML }}]
+{{- return (resources.FromString "wiwi/heading-photos.json" (printf "[%s]" (delimit $list ","))).RelPermalink -}}

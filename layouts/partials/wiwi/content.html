@@ -51,9 +51,25 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* Music players wait until they are nearly on screen */ -}}
+{{- /* Music players wait until they are nearly on screen, and have a name for screen readers. Apple Music's comes in a box with the same id each time, sometimes inside a paragraph. Neither is allowed */ -}}
+{{- $html = replaceRE `(?s)<div id="apple-music-embed">\s*(<iframe[^>]*></iframe>)\s*</div>` "$1" $html -}}
+{{- $html = replaceRE `(?s)(<p>(?:[^<]|</?a\b[^>]*>)*)(<iframe[^>]*src="https://embed\.music\.apple[^>]*></iframe>)\s*</p>` "$1</p>\n$2" $html -}}
 {{- range uniq (findRE `<iframe[^>]*>` $html) -}}
-  {{- if not (in . "loading=") -}}{{- $html = replace $html . (replace . `<iframe` `<iframe loading="lazy"`) -}}{{- end -}}
+  {{- $new := replaceRE ` (?:width="100%"|frameborder="0")` "" . -}}
+  {{- if not (in . "loading=") -}}{{- $new = replace $new `<iframe` `<iframe loading="lazy"` -}}{{- end -}}
+  {{- if not (in . " title=") -}}
+    {{- $name := "Player" -}}
+    {{- range $site, $of := dict "spotify.com" "Spotify player" "music.apple.com" "Apple Music player" "youtu" "YouTube video" -}}{{- if in $new $site -}}{{- $name = $of -}}{{- end -}}{{- end -}}
+    {{- $new = replace $new `<iframe` (printf `<iframe title="%s"` $name) -}}
+  {{- end -}}
+  {{- $html = replace $html . $new -}}
+{{- end -}}
+
+{{- /* Pictures: a caption typed into the picture's own code becomes its tooltip, and one without a description says so */ -}}
+{{- range uniq (findRE `<img[^>]*>` $html) -}}
+  {{- $new := replaceRE ` caption=` ` title=` . -}}
+  {{- if not (findRE `\salt(?:=|\s|/?>)` . 1) -}}{{- $new = replaceRE `^<img` `<img alt=""` $new -}}{{- end -}}
+  {{- $html = replace $html . $new -}}
 {{- end -}}
 
 {{- /* Books: the cover beside the text, linked to the book */ -}}
@@ -74,7 +90,7 @@
     {{- $below := "" -}}
     {{- if in $rest "<iframe" -}}
       {{- /* players go underneath, at full width */ -}}
-      {{- $parts := split (replaceRE `(?s)(<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*<div|<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*</p>\s*<iframe|<div id="apple-music-embed"|<iframe)` "\x00$1" $rest) "\x00" -}}
+      {{- $parts := split (replaceRE `(?s)(<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*<div|<p><a href="https://(?:music\.apple|open\.spotify)[^"]*">[^<]*</a>[^<]*</p>\s*<iframe|<iframe)` "\x00$1" $rest) "\x00" -}}
       {{- $rest = index $parts 0 -}}
       {{- $below = delimit (after 1 $parts) "" -}}
     {{- end -}}
@@ -85,6 +101,16 @@
     {{- end -}}
     {{- $pic = replaceRE `src="(?:https://(?:cdn\.)?micro\.blog/photos/[0-9]+x/)?(https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/)` (printf `src="https://cdn.micro.blog/photos/%dx/$1` $size) $pic -}}
     {{- $html = printf `<div class="beside %s">%s<div>%s</div></div>%s` (cond (eq $kind "movies") "film" "album") $pic $rest $below -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* A photo without a size gets it from Micro.blog's list, so the page doesn't jump when the photo arrives */ -}}
+{{- range .page.Params.photos_with_metadata -}}
+  {{- if and .url .width .height -}}
+    {{- $size := printf ` width="%v" height="%v"` .width .height -}}
+    {{- range uniq (findRE (printf `<img[^>]*src="https://cdn\.micro\.blog/photos/[0-9]+x/%s"[^>]*>` (replaceRE `([.?+()])` `\$1` .url)) $html) -}}
+      {{- if not (findRE `\s(?:width|height)=` . 1) -}}{{- $html = replace $html . (replaceRE `^<img` (print `<img` $size) .) -}}{{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return ($html | safeHTML) -}}

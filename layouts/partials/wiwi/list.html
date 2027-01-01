@@ -1,7 +1,7 @@
 {{- /* A page of posts. Call with (dict "page" . "pager" .Paginator) */ -}}
 <section class="posts" aria-label="Posts">
 {{ if .pager.HasPrev }}<p class="newer"><a href="{{ .pager.Prev.URL }}">Newer posts</a></p>{{ end }}
-{{ range .pager.Pages }}{{ partial "wiwi/post.html" . }}
+{{ range $i, $post := .pager.Pages }}{{ $html := partial "wiwi/post.html" . }}{{ if eq $i 0 }}{{ $html = partial "wiwi/first.html" $html }}{{ end }}{{ $html }}
 {{ end -}}
 <nav class="pager" aria-label="Older posts">{{ if .pager.HasNext }}<a class="older" rel="next" href="{{ .pager.Next.URL }}">Older posts</a>{{ end }}</nav>
 </section>

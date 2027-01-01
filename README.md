@@ -66,6 +66,7 @@ If Mythos is still installed, uninstall this plug-in in Micro.blog, and the Myth
 - **Finished books on the Reading page:** a cover goes to your newest review of that book. A review is any post with a 📚 that links to one book and no other. The first line can say anything except "Currently reading". Those covers have a small page icon. A cover without a post goes to Micro.blog, and has no icon. The shelf is found by its heading, which has to start with "Finished".
 - **Links in the menu:** your pages in Micro.blog. Pages you add, rename, reorder or remove there change here by themselves, and so do links to other sites. If Mythos is installed, any other social links set there appear too.
 - **Your name in search engines:** the browser titles of the home and About pages include your full name, and a label in the code of `/about/` tells search engines that the page is about you and which Bluesky account is yours. The name comes from your Micro.blog account. Say your full name in the words of the About page too, as Google expects a label to match what readers can see.
+- **The sentence or two that search engines and shared links show:** each page's own opening words. The home page uses the ones on your About page, without its headings and captions, so changing About changes both.
 - **Colours, sizes and spacing:** near the top of `assets/wiwi/theme.css`. Your Custom CSS still loads after it, so you can also try things there.
 
 ## How it decides what type a post is
@@ -99,6 +100,16 @@ All of this happens as the page is built. The posts themselves, and your RSS and
 - Repairs photos saved with an address that only worked on the home page.
 - Holds back music players until they are nearly on screen.
 
+## For browsers and screen readers
+
+- On a post without a title, the date is its heading, so people who use a screen reader can jump from post to post. It looks the same.
+- Music players have names, and so do the covers on the Reading page.
+- Photos and covers keep their place while they load, and the text doesn't move when the font arrives.
+- The first picture on a page is fetched ahead of the rest.
+- Without scripts, every page still works. The Photos page and year galleries show each photo's description as a link.
+- The theme sets no cookies. It keeps three notes in the visitor's own browser: which heading photo they saw, the list to choose from, and whether they have opened the menu.
+- A photo's description comes from you. Micro.blog and Sunlit both have a box for it. It is read out to people who can't see the photo.
+
 ## What it leaves out, to keep pages small
 
 - **Font Awesome:** the theme draws its own icons.
@@ -120,7 +131,9 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 - The file names ending in `.en.html.html` are deliberate. They make these templates win over Mythos and Auto Resize Photos, whichever order Micro.blog loads them in. They only work on a blog set to English.
 - The gallery styles in `theme.css` replace the ones in Auto Resize Photos. The pop-up is still that plug-in's. The year galleries use it too: a picture joins in by being a link with the class `photo-original`, and gets a line underneath from `data-post` and `data-date`.
 - Hugo only makes pages from files, so `year-pages.html` writes the year galleries itself when the Photos page is built. They are not in the sitemap.
-- Things used in more than one place are in one file each, in `layouts/partials/wiwi/`: how a date reads (`date.html`), the via (`via.html`), a wall of pictures (`wall.html`), what counts as a review (`review.html`), the page icon (`mark.html`), and your Bluesky address (`bluesky.html`).
+- `heading.html` writes the list of heading photos to `/wiwi/heading-photos.json`, which `theme.js` reads.
+- The video player is one exact version of hls.js. The browser checks it against the fingerprint in `theme.js` and refuses anything else. To update it, change the version and the fingerprint together.
+- Things used in more than one place are in one file each, in `layouts/partials/wiwi/`: how a date reads (`date.html`), the via (`via.html`), a wall of pictures (`wall.html`), what counts as a review (`review.html`), the page icon (`mark.html`), and your Bluesky address (`bluesky.html`), and a page in a sentence or two (`about.html`).
 - `opengraph.html` is the card Micro.blog draws when someone shares a link to a post without a photo. Mythos has one too, so which one is used isn't certain while both are installed.
 - Tested on Hugo 0.91.2 and 0.117 with all 192 posts and about 60 made-up ones, with and without Mythos, in Chrome only. Micro.blog lets you choose either version.
 - When testing a change with Hugo on your own computer, leave out `--quiet`. On 0.117 it hides the error when a build fails.

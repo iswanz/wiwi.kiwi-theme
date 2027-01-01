@@ -1,4 +1,4 @@
-{{- /* The icon and date above a post, and where its link came from if it says (see via.html). Call with (dict "page" . "kind" "books") */ -}}
+{{- /* The icon and date above a post, and where its link came from if it says (see via.html). On a post without a title the date is its heading, so that screen readers can list posts and jump between them. Call with (dict "page" . "kind" "books" "heading" "h2") */ -}}
 {{- $all := .page.Site.GetPage (printf "/all/%s" .kind) -}}
 <div class="when">
 {{- if $all -}}
@@ -6,6 +6,7 @@
 {{- else -}}
 <span class="type"><i class="ic {{ .kind }}"></i></span>
 {{- end -}}
-<div class="dated"><a class="date u-url" href="{{ .page.Permalink }}"><time class="dt-published" datetime="{{ .page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "wiwi/date.html" .page | replaceRE `^\S+` "<b>$0</b>" | safeHTML }}</time></a>
+{{- $day := cond (eq .page.Title "") (.heading | default "div") "div" }}
+<div class="dated">{{ printf "<%s class=\"day\">" $day | safeHTML }}<a class="date u-url" href="{{ .page.Permalink }}"><time class="dt-published" datetime="{{ .page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "wiwi/date.html" .page | replaceRE `^\S+` "<b>$0</b>" | safeHTML }}</time></a>{{ printf "</%s>" $day | safeHTML }}
 {{- with (partial "wiwi/via.html" .page.Content).link }}<span class="via">via {{ . | safeHTML }}</span>{{ end -}}
 </div></div>

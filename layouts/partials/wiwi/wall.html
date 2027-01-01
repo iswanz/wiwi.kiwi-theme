@@ -1,14 +1,14 @@
 {{- /*
   Every photo in some posts, side by side. Each one goes to its post. In a year's
   gallery it opens in the same pop-up as other galleries instead, which is part of
-  Auto Resize Photos, with a link to the post under it. theme.js loads the small
-  copies a few at a time, from each data-src.
+  Auto Resize Photos, with a link to the post under it. Each link holds the
+  photo's description until theme.js swaps in the small copy, a few at a time.
   Call with (dict "posts" .Pages "gallery" true)
 */ -}}
 <div class="wall{{ if .gallery }} many{{ end }}">
 {{- range $post := .posts }}
 {{- $words := partial "wiwi/words.html" . | truncate 80 }}
 {{- range .Params.photos }}
-<a {{ if $.gallery }}href="{{ partial "wiwi/small.html" (dict "src" . "width" 1200) }}" class="photo-original" data-post="{{ $post.RelPermalink }}" data-date="{{ partial "wiwi/date.html" $post }}"{{ else }}href="{{ $post.RelPermalink }}"{{ end }}><img data-src="{{ partial "wiwi/small.html" (dict "src" . "width" (cond (eq $.gallery true) 300 450)) }}" alt="{{ $words }}"></a>
+<a {{ if $.gallery }}href="{{ partial "wiwi/small.html" (dict "src" . "width" 1200) }}" class="photo-original" data-post="{{ $post.RelPermalink }}" data-date="{{ partial "wiwi/date.html" $post }}"{{ else }}href="{{ $post.RelPermalink }}"{{ end }} data-small="{{ partial "wiwi/small.html" (dict "src" . "width" (cond (eq $.gallery true) 300 450)) }}">{{ $words }}</a>
 {{- end }}{{ end }}
 </div>

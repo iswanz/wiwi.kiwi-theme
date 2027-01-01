@@ -1,7 +1,7 @@
 {{- /* One post on a list page */ -}}
 {{- $kind := index (partialCached "wiwi/kinds.html" .) .Permalink -}}
 <article class="post"><div class="h-entry">
-{{ partial "wiwi/when.html" (dict "page" . "kind" $kind) }}
+{{ partial "wiwi/when.html" (dict "page" . "kind" $kind "heading" "h2") }}
 {{- with .Title }}
 <h2 class="p-name"><a href="{{ $.Permalink }}">{{ . }}</a></h2>
 {{- end }}

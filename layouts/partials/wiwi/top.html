@@ -10,13 +10,14 @@
 <meta name="color-scheme" content="light dark">
 {{- $title := $name | default .Title | default .Site.Title }}
 {{- $me := .Site.Author.name }}{{ $isAbout := and $me (eq .RelPermalink "/about/") }}
-{{- $about := .Summary | plainify | htmlUnescape }}
-{{- if .IsHome }}{{ $title = $name | default .Site.Title }}{{ $about = .Site.Params.itunes_description | default "" | plainify | htmlUnescape }}{{ end }}
+{{- $about := "" }}{{ if not $name }}{{ $about = partial "wiwi/about.html" . }}{{ end }}
+{{- if .IsHome }}{{ $title = $name | default .Site.Title }}{{ end }}
 <title>{{ if $name }}{{ $name }} | {{ .Site.Title }}{{ else if .IsHome }}{{ .Site.Title }}{{ with $me }} - {{ . }}{{ end }}{{ else if $isAbout }}About {{ $me }} | {{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ with trim $about " \n" }}{{ delimit (first 5 (split . " ")) " " }} …{{ else }}{{ $page.Date.Format "2 January 2006" }}{{ end }} | {{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ $about }}">
+{{- with $about }}
+<meta name="description" content="{{ . }}">
+<meta property="og:description" content="{{ . | truncate 160 }}">{{ end }}
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="{{ $title }}">
-<meta property="og:description" content="{{ $about | truncate 160 }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ $link | default .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -31,9 +32,8 @@
 <link rel="canonical" href="{{ $link | default .Permalink }}">
 {{- if $isAbout }}
 {{ partial "wiwi/me.html" . }}{{- end }}
-<link rel="alternate" type="application/rss+xml" href="{{ "feed.xml" | absURL }}" title="{{ .Site.Title }}">
-<link rel="preload" as="font" type="font/woff2" href="/wiwi/iosevka-aile.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/wiwi/cigar.woff2" crossorigin>
+{{- range slice "iosevka-aile" "iosevka-aile-bold" "cigar" }}
+<link rel="preload" as="font" type="font/woff2" href="/wiwi/{{ . }}.woff2" crossorigin>{{ end }}
 {{- with resources.Get "wiwi/theme.css" | minify | fingerprint "md5" }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
 {{- /* The colour filters have to be named here, not in theme.css, or some browsers look for them in the wrong file */}}
@@ -43,17 +43,21 @@
 {{- /*
   Micro.blog's own tags, your Custom CSS and the plug-ins' files. Left out:
   the Font Awesome stylesheet (97 KB), as this theme draws its own icons, and a
-  second "canonical" address, which is wrong on Archive and Photos.
+  second "canonical" address, which is wrong on Archive and Photos. GoatCounter's
+  picture for visitors without scripts goes in the body, as it isn't allowed here.
 */ -}}
-{{ partial "microblog_head.html" . | replaceRE `<link rel="(?:stylesheet" href="[^"]*/css/all\.min\.css|canonical)[^>]*>` "" | safeHTML }}
+{{- $picture := `(?s)<noscript>\s*<img.*?</noscript>` }}
+{{- $head := partial "microblog_head.html" . | replaceRE `<link rel="(?:stylesheet" href="[^"]*/css/all\.min\.css|canonical)[^>]*>` "" }}
+{{ $head | replaceRE $picture "" | safeHTML }}
 {{- with .Site.Params.custom_head_html }}{{ . | safeHTML }}{{ end }}
 </head>
 <body class="wk">
+{{ range findRE $picture $head }}{{ . | safeHTML }}{{ end }}
 {{- /* Turns a photo's average colour into the dark colour of the strip. Browns become dusk purple. */}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dusk" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="2.574 -1.43 -.144 0 0 -.426 1.57 -.144 0 0 -.426 -1.43 2.856 0 0 0 0 0 1 0" result="s"/><feColorMatrix in="s" values="0 0 1 0 0 0 0 1 0 0 1 0 0 0 0 0 0 0 1 0" result="t"/><feBlend in="s" in2="t" mode="darken" result="lo"/><feBlend in="s" in2="t" mode="lighten" result="hi"/><feColorMatrix in="s" values="0 0 0 0 0 -2 2 0 0 0 0 0 0 0 0 0 0 0 1 0" result="d"/><feComposite in="lo" in2="d" operator="arithmetic" k2="1" k3="1" result="l2"/><feBlend in="l2" in2="s" mode="darken" result="l3"/><feColorMatrix in="s" values=".231 0 0 0 0 0 .189 0 0 0 0 0 .084 0 0 0 0 0 1 0" result="p1"/><feColorMatrix in="l3" values=".189 0 0 0 0 0 .231 0 0 0 0 0 0 0 0 0 0 0 1 0" result="p2"/><feColorMatrix in="hi" values="0 0 0 0 0 0 0 0 0 0 0 0 .336 0 0 0 0 0 1 0" result="p3"/><feComposite in="p1" in2="p2" operator="arithmetic" k2="1" k3="1" result="q"/><feComposite in="q" in2="p3" operator="arithmetic" k2="1" k3="1"/></filter></svg>
 <div class="site">
-<header class="head h-card" data-photos="/all/heading-photos/" data-uploads="{{ .Site.BaseURL }}uploads/">
-<a class="see" hidden title="See the post this photo came from" aria-label="See the post this photo came from"><i class="ic grow"></i></a>
+<header class="head h-card" data-photos="{{ partialCached "wiwi/heading.html" . }}" data-uploads="{{ .Site.BaseURL }}uploads/">
+<a class="see" href="/photos/" hidden title="See the post this photo came from" aria-label="See the post this photo came from"><i class="ic grow"></i></a>
 <div class="strip">
 {{ with .Site.Params.custom_avatar | default .Site.Author.avatar }}<img class="face u-photo" src="{{ . }}" alt="" width="40" height="40">{{ end }}
 <div class="words">{{ $tag := cond (and .IsHome (not $name)) "h1" "p" }}{{ printf `<%s class="name"><a class="p-name u-url" rel="home" href="/">%s</a></%s>` $tag (htmlEscape .Site.Title) $tag | safeHTML }}<p class="tagline">{{ .Site.Params.wiwi_tagline | default "ee on the internets" }}</p></div>
@@ -68,8 +72,8 @@
 {{ range slice (slice "microblog" "Micro.blog") (slice "mastodon" "Mastodon") (slice "threads" "Threads") (slice "instagram" "Instagram") (slice "facebook" "Facebook") (slice "x" "X") (slice "youtube" "YouTube") (slice "tiktok" "TikTok") (slice "tumblr" "Tumblr") (slice "flickr" "Flickr") (slice "linkedin" "LinkedIn") (slice "github" "GitHub") -}}
 {{ $label := index . 1 }}{{ with index $page.Site.Params (printf "social_%s" (index . 0)) }}<a class="u-url" rel="me noopener" href="{{ . }}">{{ $label }}</a> {{ end }}
 {{- end }}
-{{- /* The words come from the Custom Footer box in Micro.blog. Its scripts go at the end of the page, in bottom.html. */ -}}
-{{ if templates.Exists "partials/custom_footer.html" }}{{ partial "custom_footer.html" . | replaceRE `(?s)<script.*?</script>|<noscript.*?</noscript>|<style.*?</style>` "" | safeHTML }}{{ end }}
+{{- /* The words come from the Custom Footer box in Micro.blog. Its scripts go at the end of the page, in bottom.html. Here it isn't a footer any more, so it becomes a plain div. */ -}}
+{{ if templates.Exists "partials/custom_footer.html" }}{{ partial "custom_footer.html" . | replaceRE `(?s)<script.*?</script>|<noscript.*?</noscript>|<style.*?</style>` "" | replaceRE `<footer(?: role="contentinfo")?( class="[^"]*")?[^>]*>` `<div$1>` | replaceRE `</footer>` `</div>` | safeHTML }}{{ end }}
 </div>
 </nav></details>
 </div>
