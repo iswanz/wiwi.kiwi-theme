@@ -131,7 +131,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Galleries: a tall first photo has three beside it; a wide one goes across the top */
 .wk .photos-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 16px}
 .wk .photos-gallery a{position:relative;grid-column:span 2;margin:0;aspect-ratio:1;overflow:hidden}
-.wk .photos-gallery img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;margin:0}
+/* The first photo keeps the shape from its own size, so its place is held while it loads */
+.wk .photos-gallery img{width:100%;height:100%;object-fit:cover;margin:0}.wk .photos-gallery a:not(:first-child) img{aspect-ratio:auto}
 .wk .photos-gallery a:first-child{grid-column:1/-1;aspect-ratio:auto}
 .wk .photos-gallery.even a:first-child{grid-column:span 2;aspect-ratio:1}
 .wk .photos-gallery.tall a:first-child{grid-column:span 4;grid-row:span 3}
