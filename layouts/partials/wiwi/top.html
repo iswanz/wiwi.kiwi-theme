@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-{{- $title := .Title | default .Site.Title }}
+{{- $title := $name | default .Title | default .Site.Title }}
 {{- $about := .Summary | plainify | htmlUnescape }}
 {{- if .IsHome }}{{ $title = $name | default .Site.Title }}{{ $about = .Site.Params.itunes_description | default "" | plainify | htmlUnescape }}{{ end }}
 <title>{{ if $name }}{{ $name }} | {{ .Site.Title }}{{ else if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ with trim $about " \n" }}{{ delimit (first 5 (split . " ")) " " }} …{{ else }}{{ $page.Date.Format "2 January 2006" }}{{ end }} | {{ .Site.Title }}{{ end }}</title>

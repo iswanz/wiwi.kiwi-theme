@@ -1,0 +1,12 @@
+{{- /*
+  Makes the page for each year's gallery, such as /photos/2026/. Hugo only makes
+  pages from files, so this writes them itself, and nobody has to add one each year.
+  Call with partialCached and (dict "page" . "title" "Photos")
+*/ -}}
+{{- $title := .title -}}
+{{- range partialCached "wiwi/years.html" .page -}}
+  {{- $top := partial "wiwi/top.html" (dict "page" .page "name" (printf "%s %s" $title .year) "link" .link) -}}
+  {{- $gallery := partial "wiwi/photos.html" (dict "page" .page "title" .year "year" .year) -}}
+  {{- $html := printf "%s\n%s\n%s" $top $gallery (partial "wiwi/bottom.html" .page) -}}
+  {{- $made := (resources.FromString (printf "photos/%s/index.html" .year) $html).RelPermalink -}}
+{{- end -}}
