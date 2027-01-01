@@ -1,4 +1,4 @@
-// wiwi.kiwi theme: the heading photo, the menu, videos, older posts, and back to top
+// wiwi.kiwi theme: the heading photo, the menu, videos, older posts, back to top, and walls of photos
 
 // 1. Heading: a random photo, and a strip and icons in its colour. It stays the
 // same while someone looks around. Reloading, or an hour away, brings a new one.
@@ -207,4 +207,34 @@ playVideos(document);
   top.addEventListener('click', () => {
     scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
+})();
+
+// 6. Walls of photos: load them six at a time, a screen before they are needed.
+// Micro.blog makes each small copy when it is first asked for. Asked for 70 at
+// once, it makes most of them wait ten seconds or more.
+(() => {
+  const queue = [];
+  let loading = 0;
+  const next = () => {
+    while (loading < 6 && queue.length) {
+      const photo = queue.shift();
+      const done = () => { loading--; next(); };
+      photo.onload = done;
+      photo.onerror = () => {
+        if (!photo.tried) queue.push(photo); // one more go, after the others
+        photo.tried = true;
+        done();
+      };
+      loading++;
+      photo.src = photo.dataset.src;
+    }
+  };
+  const near = new IntersectionObserver((seen) => {
+    seen.filter(({ isIntersecting }) => isIntersecting).forEach(({ target }) => {
+      near.unobserve(target);
+      queue.push(target);
+    });
+    next();
+  }, { rootMargin: '100% 0px' });
+  document.querySelectorAll('.wall img').forEach((photo) => near.observe(photo));
 })();

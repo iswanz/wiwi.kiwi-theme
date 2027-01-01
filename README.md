@@ -109,6 +109,7 @@ On 30 December 2026, the home page went from about 592 KB to about 108 KB, befor
 ## If something looks wrong
 
 - **Nothing has changed:** the browser is showing a saved copy. Reload with Ctrl+Shift+R, or Cmd+Shift+R on a Mac.
+- **Photos fill in a few at a time on the Photos page and year galleries:** this is deliberate. Micro.blog makes each small copy when someone first asks for it, and slows right down when asked for a lot at once, so the theme asks for six at a time.
 - **The photo or colour is slow to appear:** Micro.blog makes each small copy when someone first asks for it, which can take a second or two. After that they are quick.
 - **A post has the wrong icon:** give it one of the categories above.
 
