@@ -4,7 +4,7 @@
 // same while someone looks around. Reloading, or an hour away, brings a new one.
 (() => {
   const head = document.querySelector('.head');
-  if (!head) return;
+  if (!head || head.querySelector('.shot')) return; // the 404 page has its own photo
   const root = document.documentElement;
   const hour = 60 * 60 * 1000;
 

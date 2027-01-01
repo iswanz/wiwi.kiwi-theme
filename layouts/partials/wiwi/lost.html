@@ -1,0 +1,15 @@
+{{- /*
+  The words of the 404 page, with its heading and the line after that drawn in
+  typewriter letters. A line with a link in it stays as ordinary text. Call with
+  the page's HTML
+*/ -}}
+{{- $html := . -}}
+{{- range findRE `(?s)<h1[^>]*>.*?</h1>(?:\s*<p>[^<]*</p>)?` . 1 -}}
+  {{- $new := "" -}}
+  {{- range findRE `(?s)<(?:h1|p)[^>]*>.*?</(?:h1|p)>` . -}}
+    {{- $tag := cond (hasPrefix . "<h1") "h1" "p" -}}
+    {{- $new = printf `%s<%s class="big">%s</%s>` $new $tag (partial "wiwi/letters.html" (. | plainify | htmlUnescape)) $tag -}}
+  {{- end -}}
+  {{- $html = replace $html . $new -}}
+{{- end -}}
+{{- return $html -}}

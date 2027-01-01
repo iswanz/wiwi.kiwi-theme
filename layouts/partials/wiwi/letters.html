@@ -1,0 +1,14 @@
+{{- /*
+  Draws words in the title's typewriter letters, as shapes instead of a font.
+  For the 404 page, as Micro.blog blocks fonts and scripts at wrong addresses.
+  The shapes are in assets/wiwi/letters.json. The plain words are kept for
+  screen readers. Call with some text
+*/ -}}
+{{- $shapes := resources.Get "wiwi/letters.json" | transform.Unmarshal -}}
+{{- with trim . " \n" -}}
+<span class="said">{{ . }}</span><span class="typed" aria-hidden="true">
+{{- range split . " " }}<span>
+  {{- range split . "" }}{{ $letter := . }}{{ with index $shapes . }}<svg viewBox="0 -787 540 1000"><path d="{{ . }}"/></svg>{{ else }}{{ $letter }}{{ end }}{{ end -}}
+</span>{{ end -}}
+</span>
+{{- end -}}
