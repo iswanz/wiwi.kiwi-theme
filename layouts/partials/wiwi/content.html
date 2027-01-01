@@ -20,6 +20,8 @@
   {{- end -}}
 {{- end -}}
 
+{{- $html = partial "wiwi/sizes.html" (dict "page" .page "html" $html) -}}
+
 {{- /* Older photo collections: the same look and pop-up as galleries */ -}}
 {{- range findRE `(?s)<div class="microblog_collection">.*?</div>` $html -}}
   {{- $new := replaceRE `<img src="([^"]*)" alt="([^"]*)" data-microblog-lightbox="([^"]*)"[^>]*>` `<a href="$3" class="photo-original" title="Open original photo"><img loading="lazy" src="$1" alt="$2"></a>` . -}}
@@ -101,16 +103,6 @@
     {{- end -}}
     {{- $pic = replaceRE `src="(?:https://(?:cdn\.)?micro\.blog/photos/[0-9]+x/)?(https?://(?:[^"/]+/uploads|cdn\.uploads\.micro\.blog)/)` (printf `src="https://cdn.micro.blog/photos/%dx/$1` $size) $pic -}}
     {{- $html = printf `<div class="beside %s">%s<div>%s</div></div>%s` (cond (eq $kind "movies") "film" "album") $pic $rest $below -}}
-  {{- end -}}
-{{- end -}}
-
-{{- /* A photo without a size gets it from Micro.blog's list, so the page doesn't jump when the photo arrives */ -}}
-{{- range .page.Params.photos_with_metadata -}}
-  {{- if and .url .width .height -}}
-    {{- $size := printf ` width="%v" height="%v"` .width .height -}}
-    {{- range uniq (findRE (printf `<img[^>]*src="https://cdn\.micro\.blog/photos/[0-9]+x/%s"[^>]*>` (replaceRE `([.?+()])` `\$1` .url)) $html) -}}
-      {{- if not (findRE `\s(?:width|height)=` . 1) -}}{{- $html = replace $html . (replaceRE `^<img` (print `<img` $size) .) -}}{{- end -}}
-    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return ($html | safeHTML) -}}

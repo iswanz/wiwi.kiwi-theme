@@ -1,0 +1,16 @@
+{{- /*
+  Photos in a post's HTML that have no size get it from Micro.blog's own list.
+  Editing a post in some apps takes the sizes out. Without them, the page jumps as
+  photos arrive, and they are not picked for the heading.
+  Call with (dict "page" . "html" .Content)
+*/ -}}
+{{- $html := .html -}}
+{{- range .page.Params.photos_with_metadata -}}
+  {{- if and .url .width .height -}}
+    {{- $size := printf `<img width="%v" height="%v"` .width .height -}}
+    {{- range uniq (findRE (printf `<img[^>]*\ssrc="%s"[^>]*>` (replaceRE `([.?+()])` `\$1` .url)) $html) -}}
+      {{- if not (findRE `\s(?:width|height)=` . 1) -}}{{- $html = replace $html . (replaceRE `^<img` $size .) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $html -}}

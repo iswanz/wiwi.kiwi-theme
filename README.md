@@ -86,7 +86,7 @@ Code samples are ignored. The rules are in `layouts/partials/wiwi/kind.html`. Ea
 
 ## The photo behind the title
 
-It is picked at random from every photo uploaded with Sunlit. It stays the same while someone looks around, in every tab, and changes when they reload the page or come back more than an hour after the last page they opened. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450), so cropped photos and screenshots are left out.
+It is picked at random from every photo uploaded with Sunlit. It stays the same while someone looks around, in every tab, and changes when they reload the page or come back more than an hour after the last page they opened. New uploads join by themselves. Sunlit photos are recognised by their file names (32 letters and numbers) and size (450x600 or 600x450, taken from Micro.blog's own list if editing a post has removed it), so cropped photos and screenshots are left out.
 
 The colour is the photo's own average. Micro.blog's photo server makes a copy that is one pixel in size, and the page stretches that behind the strip and the icons. Browns are turned towards dusk purple.
 

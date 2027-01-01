@@ -8,7 +8,7 @@
 {{- $base := printf "%suploads/" .Site.BaseURL -}}
 {{- $list := slice -}}
 {{- range $post := where .Site.Pages.ByDate.Reverse "Type" "post" -}}
-  {{- range findRE `<img[^>]*>` .RawContent -}}
+  {{- range findRE `<img[^>]*>` (partial "wiwi/sizes.html" (dict "page" . "html" .RawContent)) -}}
     {{- if and (findRE `/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\.(?i:jpe?g|png|webp)"` . 1) (findRE `width="(?:450" height="600|600" height="450)"` . 1) -}}
       {{- $src := replaceRE `^.*?src="(?:https://micro\.blog/photos/[0-9]+x/)?([^"]*)".*$` "$1" . -}}
       {{- $src = replaceRE `^/?uploads/` "" (strings.TrimPrefix $base $src) -}}
