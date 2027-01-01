@@ -196,6 +196,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk .mark{position:absolute;right:7px;bottom:7px;filter:drop-shadow(0 0 1px rgba(0,0,0,.9)) drop-shadow(0 1px 4px rgba(0,0,0,.8))}
 .wk .mark .ic{display:block;width:14px;height:18px;background:#fff;filter:none}
 
+/* A wrong address. The title's font has one weight, so a line round each number makes it bold, and the 0 moves over to even the gaps */
+.wk .post.lost{padding-block:72px 64px;text-align:center}
+.wk .lost.lost h1{margin:0 0 32px;font:400 40px/48px Cigar,"Courier New",monospace;letter-spacing:0}
+.wk .lost span{display:block;margin-bottom:8px;font-size:200px;line-height:160px;-webkit-text-stroke:.03em}
+.wk .lost b{position:relative;left:-.042em;font-weight:400}
+.wk .lost p{margin:0;font-weight:700;line-height:24px}
+
 @media (max-width:760px){
 :root{--size:17px;--line:27px;--pad:16px;--small:14px;--cover:80px}
 .wk .site{padding:var(--gap) var(--gap) 16px}
@@ -220,6 +227,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    A quote's gap is a clear border, because a margin is lost when the quote is moved down past the cover.
    At 78px by 117px, the cover usually ends 16px above the next line, to match the gap on its right. */
 @media (max-width:480px){
+.wk .post.lost{padding-block:48px 40px}.wk .lost.lost h1{margin-bottom:24px;font-size:30px;line-height:36px}.wk .lost span{font-size:132px;line-height:108px}
 .wk .tiles,.wk .wall.many{grid-template-columns:repeat(4,minmax(0,1fr))}.wk .tiles a:nth-child(n+5){display:none}
 .wk :is(.book,.film){display:flow-root}
 .wk :is(.book,.film)>:first-child{float:left;width:78px;margin:0 16px 0 0}

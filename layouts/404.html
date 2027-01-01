@@ -1,0 +1,7 @@
+{{- /* What people see at a wrong address. Micro.blog shows this page for any address it doesn't know. */ -}}
+{{- partial "wiwi/top.html" (dict "page" . "name" "Not found" "link" "/404.html") -}}
+<article class="post lost">
+<h1><span>4<b>0</b>4</span> not found</h1>
+<p><a href="/">Home</a></p>
+</article>
+{{- partial "wiwi/bottom.html" . -}}
