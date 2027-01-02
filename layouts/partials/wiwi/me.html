@@ -4,6 +4,6 @@
   See https://developers.google.com/search/docs/appearance/structured-data/profile-page
 */ -}}
 {{- $me := dict "@type" "Person" "name" .Site.Author.name "url" .Site.BaseURL -}}
-{{- $mine := slice }}{{ range partial "wiwi/follow.html" . }}{{ if .profile }}{{ $mine = $mine | append .address }}{{ end }}{{ end -}}
+{{- $mine := slice }}{{ range partial "wiwi/follow.html" . }}{{ $mine = $mine | append .address }}{{ end -}}
 {{- with $mine }}{{ $me = merge $me (dict "sameAs" .) }}{{ end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $me | jsonify | safeJS }}</script>
