@@ -68,7 +68,7 @@
   }).catch(() => {});
 })();
 
-// 2. Menu: close it when you click elsewhere, tab past it or press Escape
+// 2. Menu: close it when you click elsewhere, tab past it, press Escape or leave the page
 (() => {
   const menu = document.querySelector('.menu');
   if (!menu) return;
@@ -77,6 +77,7 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
+  addEventListener('pagehide', () => { menu.open = false; }); // or Back would find it still open
 
   // Now and then its lines dip in turn, like typewriter keys, until someone opens it.
   // Then they keep still for the rest of the visit, which ends after an hour away.
